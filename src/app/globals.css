@@ -323,3 +323,44 @@ progress::-moz-progress-bar{background:var(--sky)}
  .featured-grid .featured-cta{margin:0;min-height:40px}
  .feature-date{min-height:40px;font-size:13px;padding:8px 12px}
 }
+
+/* Quiet, polished homepage: centered original masthead, understated exam tabs, balanced entry panels. */
+.masthead{justify-content:center;border-bottom:none;height:82px}
+.brand-image{width:166px}
+main:has(>.lean-home){display:flex;align-items:stretch}
+.lean-home{display:flex;flex-direction:column;min-height:100%}
+.exam-rail{width:min(100%,1000px);margin:0 auto;gap:clamp(18px,4.2vw,50px);padding:0 0 8px;border-bottom:1px solid var(--rule)}
+.exam-rail a,.exam-rail span{font-size:14px;font-weight:600;letter-spacing:-.015em}
+.exam-active{display:inline-flex;position:relative;align-items:center;justify-content:center;color:var(--navy);background:transparent;min-height:41px;padding:7px 6px;border-radius:0;box-shadow:none}
+.exam-active::after{content:"";position:absolute;bottom:-9px;left:0;right:0;height:2px;background:var(--navy);border-radius:2px}
+.exam-active:hover{background:transparent;color:var(--accent)}
+.exam-planned{color:var(--muted)}
+.featured-grid{margin:auto;width:min(100%,1000px);gap:18px;padding:32px 0}
+.featured-grid>.featured-test{min-height:260px;border:1px solid #2D496D;border-radius:18px;padding:32px 32px 29px;gap:28px;box-shadow:none}
+.featured-grid>.featured-notes{background:#E6EDF2;border-color:#D0DEE8}
+.featured-grid .featured-test h1,.featured-grid .featured-test h2{font-weight:680;line-height:1.12;letter-spacing:-.045em}
+.featured-grid .featured-test h1{font-size:clamp(38px,4.3vw,51px)}
+.featured-grid .featured-notes h2{font-size:clamp(28px,3.35vw,38px);letter-spacing:-.042em}
+.featured-grid .featured-test h1 span,.featured-grid .featured-test h2 span{font-size:11px;font-weight:650;letter-spacing:.105em;margin-bottom:16px}
+.featured-grid .featured-notes h2 span{color:#486580}
+.featured-cta{border:1px solid #DDE8EF;border-radius:8px;padding:11px 16px;min-height:44px;font-size:13px;font-weight:650;gap:24px}
+.feature-date{min-height:44px;padding:10px 15px;border:1px solid #C5D3DF;background:transparent;color:var(--navy);border-radius:8px;font-weight:600;font-size:13px}
+.directory-row,.quiz-panel{border-radius:14px}
+footer{border-top:1px solid var(--rule)}
+footer nav a{font-size:12px}
+@media(max-width:670px){
+ .masthead{height:66px}
+ .brand-image{width:140px}
+ .exam-rail{gap:7px clamp(11px,3.5vw,24px);padding:0 0 7px}
+ .exam-rail a,.exam-rail span{font-size:12px}
+ .exam-active{min-height:33px;padding:6px 3px}
+ .exam-active::after{bottom:-8px}
+ .featured-grid{gap:11px;padding:22px 0}
+ .featured-grid>.featured-test{min-height:0;padding:20px 19px;gap:18px;border-radius:14px}
+ .featured-grid .featured-test h1{font-size:clamp(32px,8.7vw,42px)}
+ .featured-grid .featured-notes h2{font-size:clamp(26px,6.9vw,32px)}
+ .featured-grid .featured-test h1 span,.featured-grid .featured-test h2 span{font-size:10px;margin-bottom:9px}
+ .featured-cta,.feature-date{min-height:40px;padding:8px 12px}
+ footer nav a{font-size:11px}
+}
+@media(max-width:355px){.exam-rail{gap:6px 10px}.exam-rail a,.exam-rail span{font-size:11px}.featured-grid{padding:15px 0}.featured-grid>.featured-test{padding:17px 15px;gap:13px}}
