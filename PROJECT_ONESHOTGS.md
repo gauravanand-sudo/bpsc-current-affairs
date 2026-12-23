@@ -1,7 +1,7 @@
 # OneShotGS — UPSC Prelims 2027
 
 ## Vision
-Study once. Revise repeatedly. Publish permanently. Independent, free conceptual practice and Telegram-backed integrated notes. No unrelated sections, coercive login, or live ads.
+Study once. Revise repeatedly. Publish permanently. A free, intelligent multi-exam preparation platform for UPSC CSE, BPSC, State PCS and other government exam aspirants. UPSC Polity is the only live track initially; do not make thin pages or claim content that has not been created. Conceptual practice, mistake-driven revision, bookmarks and enriched notes. No unrelated sections, coercive login, or live ads.
 
 ## Architecture and safety
 - Existing Next.js 16 App Router, React 19, TypeScript, Vercel project bpsc365 (oneshotgs.com). No new packages. Original default branch main and backup/pre-upsc-2027-redesign-20261223 preserve legacy coaching source, assets, Supabase integrations, SQL and deployment configuration. Never merge or deploy production without owner approval.
@@ -11,7 +11,11 @@ Study once. Revise repeatedly. Publish permanently. Independent, free conceptual
 - NEXT_PUBLIC_ONESHOTGS_TELEGRAM_URL: owner-provided https://t.me/...; homepage CTA intentionally deferred: display 'Coming on 5th Jan' (5 January 2027) per owner instruction. Enable only when the owner provides the actual link. Contact can link here; owner must review contact/policy before release.
 
 ## Design
+Latest owner direction: creative freedom, premium multi-exam product rather than restrictive editorial aesthetic. Retain the original logo and notes launch date, and design a compact, action-driven homepage around the Trap Series, real local-study metrics, adaptive recommendation, available/planned exam tracks and study notes. Brand navy/coral, light surfaces, clear hierarchy, no decorative content. Keep production unchanged until explicit approval.
 Paper #FAF9F6, ink #171717, burgundy #98382E, rule #BDBAB4. Original OneShot GS logo: existing public/logo4.png, byte-for-byte unchanged, and original app/icon.png restored. Georgia headlines; readable system sans. Editorial masthead, two homepage sections, flat layouts, thin rules, accessible controls; no gradients or animations. Minimal footer. Owner requested an extremely minimal, no-scroll homepage: compact logo masthead, two concise sections, no repeated logo or filler copy; mobile stacks sections. Keep the original logo asset unchanged; responsive image optimization changes only the served size. Mixed revision is a dedicated route so the subject directory does not load the full quiz or all questions. Compact chapter chrome; allow naturally long quiz explanations to scroll rather than clip content.
+
+## Exam tracks
+src/traps/tracks.ts registers active/planned exams and their subject IDs. The existing UPSC routes stay stable. Only add a track to the live list when it has approved questions; gradually introduce exam-specific tags/syllabi, sharing static concepts where appropriate. Homepage StudyDesk receives only chapter titles, question IDs and hrefs, not answer data; it computes actual attempted, current mistake and saved counts from localStorage, with a transparent next-step recommendation. Deep links to /traps/revision?filter=mistakes and ?filter=bookmarks seed the reusable quiz's selection.
 
 ## Bank schema
 data/traps/<subject>.json: subject metadata; chapters with id/title/description/topics; questions with globally unique ID, subject/chapter/topic, difficulty, question, statements, four options, zero-based correct answer, aligned statement explanations, trap, takeaway, reference label+URL, verification status/date. Keep the bank separate from UI. catalog.ts registers each subject; add only substantive chapters.
