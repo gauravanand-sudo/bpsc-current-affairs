@@ -1,0 +1,3 @@
+import type {Metadata} from "next";
+export const metadata:Metadata={title:"Disclaimer",alternates:{canonical:"/disclaimer"}};
+export default function Disclaimer(){return <article className="content legal"><h1 className="page-title">Disclaimer</h1><p>OneShotGS is an independent educational platform and is not affiliated with or endorsed by the Union Public Service Commission. Questions are original practice material, not official examination papers.</p><p>Explanations simplify legal and constitutional concepts for examination preparation. They are not legal advice; consult the underlying official text and judgments for authoritative information.</p><p>Content is prepared carefully, but errors may occur. Please report suspected errors with the question ID.</p></article>}

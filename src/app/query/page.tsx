@@ -1,5 +1,0 @@
-import { redirect } from "next/navigation";
-
-export default function QueryPage() {
-  redirect("/talk-to-us?intent=general");
-}

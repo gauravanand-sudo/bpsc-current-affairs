@@ -1,0 +1,488 @@
+{
+  "subject": {
+    "id": "polity",
+    "title": "Indian Polity",
+    "description": "Constitutional provisions, their exceptions and the precise language that determines the answer."
+  },
+  "chapters": [
+    {
+      "id": "citizenship",
+      "title": "Citizenship",
+      "description": "Distinguish citizenship at commencement from later statutory acquisition, loss and constitutional qualifications.",
+      "topics": [
+        "Citizenship at commencement",
+        "Citizenship by birth",
+        "Loss of citizenship",
+        "Constitutional qualifications"
+      ]
+    },
+    {
+      "id": "fundamental-rights",
+      "title": "Fundamental Rights",
+      "description": "Read the exact beneficiaries, grounds and limits of Articles 13–16 rather than relying on broad slogans.",
+      "topics": [
+        "Article 13",
+        "Citizens and persons",
+        "Equality and discrimination",
+        "Public employment"
+      ]
+    },
+    {
+      "id": "constitutional-immunities",
+      "title": "Constitutional immunities & exceptions",
+      "description": "Separate personal immunity from judicial review, legislative privilege and the limited protection of Article 31C.",
+      "topics": [
+        "Article 361",
+        "Article 361A",
+        "Legislative privilege",
+        "Article 31C"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "POL-CIT-001",
+      "subject": "polity",
+      "chapter": "citizenship",
+      "topic": "Citizenship at commencement",
+      "difficulty": "Advanced",
+      "question": "With reference to citizenship under Part II of the Constitution, how many of the following statements are correct?",
+      "statements": [
+        "Article 5 requires domicile in India at the commencement of the Constitution, in addition to at least one of its alternative connecting conditions.",
+        "Article 10 prevents Parliament from subsequently prescribing conditions for the continuance of citizenship acquired under Part II.",
+        "Article 11 authorises Parliament to legislate on acquisition and termination of citizenship.",
+        "Article 9 addresses voluntary acquisition of citizenship of a foreign State in relation to claims under Articles 5, 6 and 8."
+      ],
+      "options": [
+        "One only",
+        "Two only",
+        "Three only",
+        "All four"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Correct. Domicile is a common threshold; birth, parental birth or the specified ordinary residence provides alternative connections.",
+        "Incorrect. Continuance under Article 10 is subject to Parliamentary law.",
+        "Correct. Article 11 preserves Parliament’s legislative competence over citizenship.",
+        "Correct. Article 9 qualifies the citizenship entitlements under the three specified articles."
+      ],
+      "trap": "Article 10 creates continuity, not immunity from later legislation. Article 5 domicile is cumulative, while the listed connecting conditions are alternatives.",
+      "takeaway": "Part II sets commencement rules; Article 11 leaves room for statutory citizenship law.",
+      "reference": {
+        "label": "Constitution of India, Articles 5, 9–11",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-CIT-002",
+      "subject": "polity",
+      "chapter": "citizenship",
+      "topic": "Citizenship by birth",
+      "difficulty": "Advanced",
+      "question": "Four people were born in India. Assuming no diplomatic or enemy-occupation exception and no later loss of citizenship, which of them qualify as citizens by birth under section 3?",
+      "statements": [
+        "A: born 30 June 1987; neither parent was an Indian citizen.",
+        "B: born 1 July 1987; neither parent was an Indian citizen.",
+        "C: born 2 December 2004; one parent was Indian and the other was an illegal migrant.",
+        "D: born 3 December 2004; one parent was Indian and the other was a foreign national who was not an illegal migrant."
+      ],
+      "options": [
+        "A and D only",
+        "A, C and D only",
+        "C and D only",
+        "A, B and C only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A qualifies: the first statutory period was not conditioned on parental citizenship.",
+        "B does not: the second period begins on this date and requires an Indian parent.",
+        "C qualifies: the additional illegal-migrant condition had not yet commenced.",
+        "D qualifies: the non-citizen parent is not an illegal migrant."
+      ],
+      "trap": "The dates are inclusive boundary tests. The 2004 restriction is not retrospective, and a foreign parent is not automatically an illegal migrant.",
+      "takeaway": "Before 1 July 1987: birthplace; until 2 December 2004: one Indian parent; from 3 December 2004: both Indian, or one Indian and the other not an illegal migrant.",
+      "reference": {
+        "label": "Citizenship Act, 1955, section 3",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15380/1/the_citizenship_act%2C_1955.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-CIT-003",
+      "subject": "polity",
+      "chapter": "citizenship",
+      "topic": "Loss of citizenship",
+      "difficulty": "Advanced",
+      "question": "Consider the following statements about loss of Indian citizenship under the Citizenship Act, 1955. How many are incorrect?",
+      "statements": [
+        "Renunciation takes effect immediately upon signing a declaration, even before registration by the prescribed authority.",
+        "A minor child losing citizenship as a consequence of a parent's registered renunciation may resume it by making the prescribed declaration within one year of attaining full age.",
+        "Termination on voluntary acquisition of foreign citizenship and deprivation by a government order are the same statutory mechanism.",
+        "Section 10 deprivation does not apply identically to every Indian citizen regardless of the route by which citizenship was acquired."
+      ],
+      "options": [
+        "One only",
+        "Two only",
+        "Three only",
+        "All four"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Incorrect. Section 8 makes registration the operative step.",
+        "Correct. Section 8(2) provides this resumption route.",
+        "Incorrect. Sections 9 and 10 are distinct mechanisms with different conditions.",
+        "Correct. Section 10 defines the classes of citizens to whom deprivation applies."
+      ],
+      "trap": "Do not confuse a person's declaration, automatic termination under statutory conditions and an administrative deprivation order.",
+      "takeaway": "Renunciation = registered declaration; termination = foreign citizenship rule; deprivation = specified classes and grounds.",
+      "reference": {
+        "label": "Citizenship Act, 1955, sections 8–10",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15380/1/the_citizenship_act%2C_1955.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-CIT-004",
+      "subject": "polity",
+      "chapter": "citizenship",
+      "topic": "Constitutional qualifications",
+      "difficulty": "Advanced",
+      "question": "Which of these statements about constitutional offices is correct?",
+      "statements": [
+        "Both a Supreme Court judge and a High Court judge must be citizens of India.",
+        "A person must be qualified for election to the Lok Sabha to be elected Vice-President.",
+        "The Constitution expressly requires Indian citizenship of a Governor.",
+        "The Attorney-General must be qualified to be appointed a judge of the Supreme Court."
+      ],
+      "options": [
+        "1 and 2 only",
+        "2, 3 and 4 only",
+        "1, 3 and 4 only",
+        "1 and 4 only"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Correct. Articles 124(3) and 217(2) specify citizenship.",
+        "Incorrect. Article 66(3) requires qualification for election to the Council of States.",
+        "Correct. Article 157 requires citizenship and the prescribed minimum age.",
+        "Correct. Article 76 links eligibility to Supreme Court judgeship."
+      ],
+      "trap": "The President and Vice-President have different House qualification tests; the Attorney-General inherits citizenship through judicial eligibility.",
+      "takeaway": "Look for direct citizenship requirements and qualifications incorporated by reference.",
+      "reference": {
+        "label": "Constitution of India, Articles 66, 76, 124, 157 and 217",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-FR-001",
+      "subject": "polity",
+      "chapter": "fundamental-rights",
+      "topic": "Article 13",
+      "difficulty": "Advanced",
+      "question": "An otherwise valid statute contains a section inconsistent with a Fundamental Right. Consider the following statements. How many are correct?",
+      "statements": [
+        "Article 13 treats the inconsistency as a ground of invalidity to its extent, rather than necessarily invalidating every provision of the statute.",
+        "An ordinance can fall within the meaning of law in Article 13.",
+        "Article 13(4) excludes amendments made under Article 368 from the operation of Article 13.",
+        "Article 13(4) establishes that every constitutional amendment is immune from all judicial review."
+      ],
+      "options": [
+        "One only",
+        "Two only",
+        "Three only",
+        "All four"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Correct. Severability depends on whether the valid provisions can stand independently.",
+        "Correct. The constitutional definition of law includes ordinances.",
+        "Correct. Article 13(4) expressly provides this exclusion.",
+        "Incorrect. Exemption from Article 13 does not remove basic-structure review of constitutional amendments."
+      ],
+      "trap": "A rule about Article 13 is not a blanket exclusion of constitutional review; invalidity to an extent is not automatic severance if provisions cannot stand independently.",
+      "takeaway": "Distinguish ordinary law review, severability and basic-structure review of amendments.",
+      "reference": {
+        "label": "Constitution of India, Article 13; Kesavananda Bharati v. State of Kerala (1973)",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-FR-002",
+      "subject": "polity",
+      "chapter": "fundamental-rights",
+      "topic": "Citizens and persons",
+      "difficulty": "Advanced",
+      "question": "A foreign national lawfully present in India challenges four actions solely on the basis of the specified rights. Which of the following rights are not textually limited to citizens?",
+      "statements": [
+        "Protection against discriminatory State action under Article 14.",
+        "Freedom to form associations under Article 19(1)(c).",
+        "Protection of life and personal liberty under Article 21.",
+        "Protection against conviction under retrospective criminal law under Article 20(1)."
+      ],
+      "options": [
+        "1 and 3 only",
+        "1, 3 and 4 only",
+        "2 and 4 only",
+        "All four"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Article 14 protects persons within India, not citizens alone.",
+        "Article 19 is explicitly available to citizens.",
+        "Article 21 protects persons.",
+        "Article 20(1) applies to persons, not only citizens."
+      ],
+      "trap": "Read the beneficiary in each Article; lawful presence does not convert a citizen-specific right into a right of every person.",
+      "takeaway": "Articles 14, 20 and 21 protect persons; Article 19 is citizen-specific.",
+      "reference": {
+        "label": "Constitution of India, Articles 14, 19, 20 and 21",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-FR-003",
+      "subject": "polity",
+      "chapter": "fundamental-rights",
+      "topic": "Equality and discrimination",
+      "difficulty": "Advanced",
+      "question": "Which of the following statements correctly distinguish Articles 15 and 16?",
+      "statements": [
+        "Place of birth is an expressly listed prohibited ground in both Article 15(1) and Article 16(2).",
+        "Residence is an expressly listed prohibited ground in Article 15(1).",
+        "Descent is expressly listed in Article 16(2), but not Article 15(1).",
+        "Article 15(2) reaches certain restrictions on access to public-facing facilities, even where imposed by a private person."
+      ],
+      "options": [
+        "1, 2 and 3 only",
+        "2 and 4 only",
+        "1 and 3 only",
+        "1, 3 and 4 only"
+      ],
+      "answer": 3,
+      "explanations": [
+        "Correct. Both provisions list place of birth.",
+        "Incorrect. Residence is expressly mentioned in Article 16(2), not Article 15(1).",
+        "Correct. Descent is distinctive to Article 16(2) in this comparison.",
+        "Correct. Article 15(2) is not confined to discrimination by the State in the specified contexts."
+      ],
+      "trap": "Birthplace, current residence and ancestry are separate constitutional grounds. The absence of a word from Article 15 does not automatically validate every classification under Article 14.",
+      "takeaway": "Article 15(1): five listed grounds. Article 16(2): those five plus descent and residence.",
+      "reference": {
+        "label": "Constitution of India, Articles 15 and 16",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-FR-004",
+      "subject": "polity",
+      "chapter": "fundamental-rights",
+      "topic": "Public employment",
+      "difficulty": "Advanced",
+      "question": "A State wishes to impose a pre-employment residence requirement for certain public posts under that State. Which of the following statements are correct in relation to Article 16?",
+      "statements": [
+        "Article 16(3) empowers Parliament to make a law prescribing such a requirement for specified classes of employment.",
+        "Article 16(3) gives every State legislature an equivalent general power.",
+        "Article 16(4) permits provision for reservation of appointments or posts for backward classes not adequately represented in State services.",
+        "Article 16(4) is an enabling provision, not an unconditional command to reserve every public post."
+      ],
+      "options": [
+        "1, 3 and 4 only",
+        "1 and 2 only",
+        "2, 3 and 4 only",
+        "3 and 4 only"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct. Article 16(3) assigns the lawmaking power to Parliament.",
+        "Incorrect. A State legislature has no equivalent general power under this clause.",
+        "Correct. Inadequate representation is a specified condition.",
+        "Correct. The clause permits reservation rather than compelling it for every post."
+      ],
+      "trap": "The posts may be under a State, but the constitutional source of the residence requirement is Parliament. Separate a power from a duty.",
+      "takeaway": "16(3): Parliament and residence; 16(4): enabling reservation for inadequately represented backward classes.",
+      "reference": {
+        "label": "Constitution of India, Article 16(3)–(4)",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-IMM-001",
+      "subject": "polity",
+      "chapter": "constitutional-immunities",
+      "topic": "Article 361",
+      "difficulty": "Advanced",
+      "question": "A serving Governor faces allegations about both official and personal conduct. Which statements are correct under the text of Article 361?",
+      "statements": [
+        "Appropriate proceedings against the State Government are not barred merely because a Governor exercised an official power.",
+        "Criminal proceedings in court against the Governor may be continued during office if they were instituted before the Governor assumed office.",
+        "A civil suit claiming relief for a personal act may be instituted during the term after the constitutional notice period is satisfied.",
+        "The constitutional prohibition on court-issued arrest process is limited to the term of office."
+      ],
+      "options": [
+        "1, 2 and 3 only",
+        "1, 3 and 4 only",
+        "2 and 4 only",
+        "All four"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Correct. Article 361(1) preserves appropriate proceedings against the Government.",
+        "Incorrect. The prohibition covers institution and continuation of criminal proceedings in court during office.",
+        "Correct. Article 361(4) prescribes a two-month written notice period for such personal-capacity suits.",
+        "Correct. Article 361(3) expressly ties the protection to tenure."
+      ],
+      "trap": "The immunity of the officeholder is not immunity of the government. Criminal court proceedings and personal civil proceedings have different rules.",
+      "takeaway": "Official acts: personal non-answerability; criminal proceedings/arrest: tenure bar; personal civil suits: notice.",
+      "reference": {
+        "label": "Constitution of India, Article 361",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-IMM-002",
+      "subject": "polity",
+      "chapter": "constitutional-immunities",
+      "topic": "Article 361A",
+      "difficulty": "Advanced",
+      "question": "Consider the following reports of legislative proceedings. How many are covered by the express protection in Article 361A, assuming the stated facts are established?",
+      "statements": [
+        "A newspaper publishes a substantially accurate report of an open Lok Sabha sitting without malice.",
+        "A newspaper knowingly publishes a report of a secret sitting of a State Legislative Assembly.",
+        "A news agency issues a substantially accurate, non-malicious report of an open Rajya Sabha sitting for publication in newspapers.",
+        "A newspaper publishes a substantially accurate report of an open sitting, but the publication is proved malicious."
+      ],
+      "options": [
+        "One only",
+        "Two only",
+        "Three only",
+        "All four"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Protected. These facts meet the provision’s conditions.",
+        "Not protected under this article. Secret sittings are specifically excluded.",
+        "Protected. Newspaper expressly includes a news agency report intended for newspaper publication.",
+        "Not protected under this article. Proven malice defeats the protection."
+      ],
+      "trap": "Truth alone is insufficient where malice is proved or a secret sitting is involved. News agencies can fall within the defined protection.",
+      "takeaway": "Article 361A protects substantially true, non-malicious reporting of non-secret legislative proceedings in the specified media.",
+      "reference": {
+        "label": "Constitution of India, Article 361A",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-IMM-003",
+      "subject": "polity",
+      "chapter": "constitutional-immunities",
+      "topic": "Legislative privilege",
+      "difficulty": "Advanced",
+      "question": "With reference to parliamentary and State legislative privilege, which of the following statements are correct?",
+      "statements": [
+        "Articles 105(2) and 194(2) protect members from court proceedings in respect of their speech or vote within the relevant House or committee.",
+        "Article 105(2) also protects publication of proceedings by or under the authority of either House of Parliament.",
+        "Every private newspaper report of parliamentary proceedings enjoys the same unqualified protection under Article 105(2).",
+        "Article 194 is the corresponding constitutional provision for State legislatures."
+      ],
+      "options": [
+        "1 and 2 only",
+        "2, 3 and 4 only",
+        "1, 2 and 4 only",
+        "All four"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Correct. Speech and votes within the relevant legislative setting are expressly protected.",
+        "Correct. Authorised publication is a separate limb of Article 105(2).",
+        "Incorrect. Independent reporting has a different, conditional protection under Article 361A.",
+        "Correct. Article 194 concerns State legislatures."
+      ],
+      "trap": "Distinguish the member, authorised publication and an independent report. They are not one interchangeable privilege.",
+      "takeaway": "Articles 105/194 protect legislative speech, votes and authorised publications; Article 361A covers qualifying external reports.",
+      "reference": {
+        "label": "Constitution of India, Articles 105, 194 and 361A",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "POL-IMM-004",
+      "subject": "polity",
+      "chapter": "constitutional-immunities",
+      "topic": "Article 31C",
+      "difficulty": "Advanced",
+      "question": "In light of Property Owners Association v. State of Maharashtra (2024), consider the following statements. How many are correct?",
+      "statements": [
+        "Article 31C, in its surviving form, can protect laws genuinely giving effect to Article 39(b) or 39(c) against challenge on the specified Article 14 and 19 grounds.",
+        "The surviving Article 31C extends this protection to every Directive Principle in Part IV.",
+        "The majority held that privately owned resources can never qualify as material resources of the community under Article 39(b).",
+        "A legislative declaration alone conclusively prevents courts from testing whether the law actually gives effect to Article 39(b) or (c)."
+      ],
+      "options": [
+        "One only",
+        "Two only",
+        "Three only",
+        "All four"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct. The Court confirmed the continuing operation of Article 31C in its narrower surviving form.",
+        "Incorrect. The broader protection attempted by the Forty-second Amendment was struck down in Minerva Mills.",
+        "Incorrect. Some private resources may qualify depending on their nature and context; the Court rejected automatic inclusion of all private property.",
+        "Incorrect. The claimed relationship with the protected Directive Principles is open to judicial examination."
+      ],
+      "trap": "Avoid three absolute claims: all DPSPs, no private property, and conclusive legislative declarations.",
+      "takeaway": "31C survives for 39(b)/(c), limited to specified equality and freedom challenges; genuine nexus matters.",
+      "reference": {
+        "label": "Property Owners Association v. State of Maharashtra, 2024 INSC 835; Constitution, Article 31C",
+        "url": "https://www.sci.gov.in/sci-get-pdf/?diary_no=786291992&from=latest_judgements_order&order_date=2024-11-05&type=j"
+      },
+      "verification": {
+        "status": "source-checked; editorial approval pending",
+        "date": "2026-12-23"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# OneShotGS — UPSC Prelims 2027
+
+## Vision
+Study once. Revise repeatedly. Publish permanently. Independent, free conceptual practice and Telegram-backed integrated notes. No unrelated sections, coercive login, or live ads.
+
+## Architecture and safety
+- Existing Next.js 16 App Router, React 19, TypeScript, Vercel project bpsc365 (oneshotgs.com). No new packages. Original default branch main and backup/pre-upsc-2027-redesign-20261223 preserve legacy coaching source, assets, Supabase integrations, SQL and deployment configuration. Never merge or deploy production without owner approval.
+- Development branch development/upsc-2027-editorial. The new src/app route tree replaces the legacy public pages and APIs; legacy components, data and database remain recoverable. Old service worker is retired. Legacy public assets are archived in the backup branch; keep Android association path.
+- Routes: /, /traps, /traps/[subject], /traps/[subject]/[chapter], policy and contact pages. Only populated subject/chapter pages. Robots blocks preview crawlers; canonical URLs and sitemap support later production. No live AdSense.
+- User progress data in localStorage key oneshotgs:traps:v1, versioned, no login. Practice answers recorded at submission; examination answers recorded at completion. Bookmarks and last-incorrect question IDs drive revision. Future cross-device sync can implement the same Study shape.
+- NEXT_PUBLIC_ONESHOTGS_TELEGRAM_URL: owner-provided https://t.me/...; absent link is explicitly unavailable, never fabricated. Contact can link here; owner must review contact/policy before release.
+
+## Design
+Paper #FAF9F6, ink #171717, burgundy #98382E, rule #BDBAB4. Georgia headlines; readable system sans. Editorial masthead, two homepage sections, flat layouts, thin rules, accessible controls; no gradients or animations. Minimal footer.
+
+## Bank schema
+data/traps/<subject>.json: subject metadata; chapters with id/title/description/topics; questions with globally unique ID, subject/chapter/topic, difficulty, question, statements, four options, zero-based correct answer, aligned statement explanations, trap, takeaway, reference label+URL, verification status/date. Keep the bank separate from UI. catalog.ts registers each subject; add only substantive chapters.
+Question options shuffled at test start with answers mapped to original indices. Two marks each; exam optional -2/3 per wrong answer. Practice immediate feedback; exam deferred. All answers available in client data by design, not a high-security exam environment.
+
+## Content workflow
+Author original questions after syllabus study, attempt, revise explanations, verify against primary Constitution/statute/judgment sources and current amendments, and record date. Owner approval required before production/public question bank publication. No verbatim coaching text; prefer genuine depth to trivia. Review every option, answer, source, date, and statement explanation. Avoid duplicates.
+Preview: 12 source-checked draft Polity questions, 4 each Citizenship, Fundamental Rights, Constitutional immunities. Owner editorial approval pending. Test core logic with node --test tests/trap-engine.test.mjs. Not complete chapters; future coverage: remaining doctrines, diplomatic immunity, Dicey rule of law, landmark judgments, further Polity syllabus. Economy follows Polity, then remaining subjects.
+Confirm procedural/legal wording against latest official texts again before production; recheck judgments and time-sensitive items.
+
+## Roadmap
+1. Editorial homepage and functional initial Polity engine.
+2. Approve and expand chapter-by-chapter. Test entire completed parts rather than premature testing.
+3. Refine mistake notebook/bookmark analytics and mixed revision.
+4. SEO, policy/consent and AdSense readiness without interfering with questions; add only after approval.
+5. Economy, History, Geography, Environment, Science/Technology, Art/Culture, Current Affairs; daily challenges and full mocks later.
+
+## Deployment status
+Development preview only; production main is unchanged. Review preview deployment, verify mobile/desktop and scoring/storage, provide Telegram URL, approve source-checked questions and policy drafts before production.

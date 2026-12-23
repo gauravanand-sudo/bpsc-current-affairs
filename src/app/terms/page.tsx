@@ -1,0 +1,3 @@
+import type {Metadata} from "next";
+export const metadata:Metadata={title:"Terms",alternates:{canonical:"/terms"}};
+export default function Terms(){return <article className="content legal"><h1 className="page-title">Terms of use</h1><p>OneShotGS provides independent educational practice material for personal study. Access to the current quiz edition is free.</p><p>Content is intended for revision and does not guarantee examination outcomes. You may link to pages; original content should not be misrepresented as official UPSC material or republished without permission.</p><p>Questions and explanations may be corrected as sources change or errors are identified. Terms draft for owner review before production.</p></article>}
