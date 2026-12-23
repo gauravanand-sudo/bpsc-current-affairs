@@ -11,7 +11,7 @@ Study once. Revise repeatedly. Publish permanently. Independent, free conceptual
 - NEXT_PUBLIC_ONESHOTGS_TELEGRAM_URL: owner-provided https://t.me/...; absent link is explicitly unavailable, never fabricated. Contact can link here; owner must review contact/policy before release.
 
 ## Design
-Paper #FAF9F6, ink #171717, burgundy #98382E, rule #BDBAB4. Georgia headlines; readable system sans. Editorial masthead, two homepage sections, flat layouts, thin rules, accessible controls; no gradients or animations. Minimal footer.
+Paper #FAF9F6, ink #171717, burgundy #98382E, rule #BDBAB4. Original OneShot GS logo: existing public/logo4.png, byte-for-byte unchanged, and original app/icon.png restored. Georgia headlines; readable system sans. Editorial masthead, two homepage sections, flat layouts, thin rules, accessible controls; no gradients or animations. Minimal footer.
 
 ## Bank schema
 data/traps/<subject>.json: subject metadata; chapters with id/title/description/topics; questions with globally unique ID, subject/chapter/topic, difficulty, question, statements, four options, zero-based correct answer, aligned statement explanations, trap, takeaway, reference label+URL, verification status/date. Keep the bank separate from UI. catalog.ts registers each subject; add only substantive chapters.
@@ -30,4 +30,4 @@ Confirm procedural/legal wording against latest official texts again before prod
 5. Economy, History, Geography, Environment, Science/Technology, Art/Culture, Current Affairs; daily challenges and full mocks later.
 
 ## Deployment status
-Development preview only; production main is unchanged. Review preview deployment, verify mobile/desktop and scoring/storage, provide Telegram URL, approve source-checked questions and policy drafts before production.
+Development preview only; production main is unchanged. First Vercel build READY; smoke-tested navigation, one-question practice, bookmark/mistake persistence after reload, four-question exam delayed feedback and 5.33/8 negative-marked score. Five core automated tests pass. Original logo restored at owner's request; latest preview should be rechecked. Review preview deployment, verify mobile/desktop and scoring/storage, provide Telegram URL, approve source-checked questions and policy drafts before production.
