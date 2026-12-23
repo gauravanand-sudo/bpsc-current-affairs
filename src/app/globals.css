@@ -364,3 +364,6 @@ footer nav a{font-size:12px}
  footer nav a{font-size:11px}
 }
 @media(max-width:355px){.exam-rail{gap:6px 10px}.exam-rail a,.exam-rail span{font-size:11px}.featured-grid{padding:15px 0}.featured-grid>.featured-test{padding:17px 15px;gap:13px}}
+
+/* Blend the logo's original white matte into the dimmed page without editing its asset. */
+.brand-image{mix-blend-mode:multiply}
