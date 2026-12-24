@@ -367,3 +367,15 @@ footer nav a{font-size:12px}
 
 /* Blend the logo's original white matte into the dimmed page without editing its asset. */
 .brand-image{mix-blend-mode:multiply}
+
+/* BPSC directory and PDF resources share the OneShot GS palette. */
+.bpsc-content .directory-row{min-height:64px}
+.bpsc-content .directory-row h2{margin:0}
+.bpsc-resource{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:16px;padding:24px;border:1px solid var(--rule);border-radius:16px;background:var(--surface)}
+.bpsc-resource h2{font:680 clamp(23px,3.5vw,34px)/1.2 var(--sans);letter-spacing:-.04em;margin:0 0 8px}
+.bpsc-meta{color:var(--muted);font-size:13px;margin:0}
+.bpsc-resource-actions{display:flex;gap:9px;flex-wrap:wrap}
+.bpsc-resource-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.bpsc-resource-actions .secondary{border-color:#C0CFDC}
+.bpsc-source{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.5;padding-top:13px;border-top:1px solid var(--rule);margin:0}
+@media(max-width:670px){.bpsc-resource{grid-template-columns:1fr;gap:15px;padding:18px}.bpsc-resource-actions{gap:8px}.bpsc-resource-actions a{font-size:13px}.bpsc-content .directory-row{flex-direction:row;align-items:center}}
