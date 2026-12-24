@@ -379,3 +379,9 @@ footer nav a{font-size:12px}
 .bpsc-resource-actions .secondary{border-color:#C0CFDC}
 .bpsc-source{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.5;padding-top:13px;border-top:1px solid var(--rule);margin:0}
 @media(max-width:670px){.bpsc-resource{grid-template-columns:1fr;gap:15px;padding:18px}.bpsc-resource-actions{gap:8px}.bpsc-resource-actions a{font-size:13px}.bpsc-content .directory-row{flex-direction:row;align-items:center}}
+
+/* Exam tabs retain the same brand shell and highlight only the selected exam. */
+.exam-rail .exam-active:not([aria-current="page"])::after{display:none}
+.exam-rail .exam-active:not([aria-current="page"]){color:var(--navy)}
+.exam-rail .exam-active:not([aria-current="page"]):hover{color:var(--accent)}
+.featured-grid--single{grid-template-columns:minmax(0,1fr);max-width:491px}
