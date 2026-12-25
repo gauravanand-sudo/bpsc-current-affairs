@@ -10,10 +10,10 @@ function getAuthClient(){
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
  const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
  if(!url||!key)throw new Error("Account service is temporarily unavailable.");
- browserClient=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit",storageKey:"oneshotgs-account-v1"}});
+ browserClient=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"oneshotgs-account-v1"}});
  return browserClient;
 }
-type Mode="login"|"register"|"forgot"|"reset"|"resend";
+type Mode="google"|"login"|"register"|"forgot"|"reset"|"resend";
 const safeMessage=(mode:Mode,error:{message:string;code?:string})=>{
  if(error.code==="email_not_confirmed")return "Your email is not verified yet. Check your inbox and spam folder, or request a new verification link below.";
  if(error.code==="invalid_credentials")return "Email or password is incorrect.";
@@ -24,15 +24,24 @@ const safeMessage=(mode:Mode,error:{message:string;code?:string})=>{
  return error.message.includes("Email address")?"Please check your email address and try again.":mode==="login"?"Unable to sign in. Check your email and password, then try again.":"Unable to complete this request. Please try again later.";
 };
 export default function PartnerAuth({initialExam}:{initialExam:Exam}){
- const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<Mode>("login"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<Mode>("google"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [resendUntil,setResendUntil]=useState(0),[clock,setClock]=useState(0);
  const remaining=Math.max(0,Math.ceil((resendUntil-clock)/1000));
  useEffect(()=>{if(resendUntil<=Date.now())return;setClock(Date.now());const id=window.setInterval(()=>{const now=Date.now();setClock(now);if(now>=resendUntil)window.clearInterval(id)},1000);return()=>window.clearInterval(id)},[resendUntil]);
  useEffect(()=>{
   try{
    const c=getAuthClient();setClient(c);
+   const callback=new URL(window.location.href);
+   const callbackHash=new URLSearchParams(callback.hash.slice(1));
+   if(callback.searchParams.has("error")||callbackHash.has("error")){
+    setError("Google sign-in could not be completed. Please try again.");
+    for(const key of ["error","error_code","error_description"])callback.searchParams.delete(key);
+    if(callbackHash.has("error"))callback.hash="";
+    window.history.replaceState(null,"",callback.pathname+callback.search+callback.hash);
+   }
    const {data:{subscription}}=c.auth.onAuthStateChange((event,next)=>{
     if(event==="PASSWORD_RECOVERY"){setMode("reset");setPassword("");setNotice("");setError("")}
+    if(next){try{sessionStorage.removeItem("oneshotgs-oauth-pending")}catch{}}
     setSession(next);setReady(true);
    });
    return()=>subscription.unsubscribe();
@@ -44,10 +53,19 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
   if(error||!data.session)throw new Error("Please sign in again.");
   return data.session.access_token;
  },[client]);
- const onExpired=useCallback(async()=>{if(client)await client.auth.signOut({scope:"local"}).catch(()=>{});setSession(null);setMode("login");setError("Please sign in again to continue.")},[client]);
+ const onExpired=useCallback(async()=>{if(client)await client.auth.signOut({scope:"local"}).catch(()=>{});setSession(null);setMode("google");setError("Please sign in again to continue.")},[client]);
  function switchMode(next:Mode){setMode(next);setPassword("");setNotice("");setError("")}
+ async function googleSignIn(){
+  if(!client||busy)return;setBusy(true);setError("");setNotice("");
+  try{
+   const redirectTo=new URL("/partner?exam="+initialExam,window.location.origin).toString();
+   try{sessionStorage.setItem("oneshotgs-oauth-pending",JSON.stringify({exam:initialExam,at:Date.now()}))}catch{}
+   const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo,queryParams:{prompt:"select_account"}}});
+   if(error){setError("Google sign-in is temporarily unavailable. Please try again.");setBusy(false);try{sessionStorage.removeItem("oneshotgs-oauth-pending")}catch{}}
+  }catch{setError("Unable to connect to Google. Please try again.");setBusy(false)}
+ }
  async function submit(e:React.FormEvent<HTMLFormElement>){
-  e.preventDefault();if(!client||busy||(mode==="resend"&&remaining>0))return;
+  e.preventDefault();if(!client||busy||mode==="google"||(mode==="resend"&&remaining>0))return;
   setBusy(true);setError("");setNotice("");
   try{
    const redirectTo=new URL("/partner?exam="+initialExam,window.location.origin).toString();
@@ -72,17 +90,24 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
    }
   }catch{setError("Unable to connect. Please try again.")}finally{setBusy(false)}
  }
- async function signOut(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;setSession(null);switchMode("login")}catch{setError("Unable to sign out. Try again.")}finally{setBusy(false)}}
+ async function signOut(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;setSession(null);switchMode("google")}catch{setError("Unable to sign out. Try again.")}finally{setBusy(false)}}
  if(!ready)return <section className="partner-panel quiz-loading" role="status">Loading your account…</section>;
  if(session&&mode!=="reset")return <div className="partner-stack">
   <div className="partner-account"><span>Signed in <strong>{session.user.email??"OneShotGS account"}</strong></span><button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div>
   {error&&<p className="notice" role="alert">{error}</p>}
   <PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired}/>
  </div>;
+ if(mode==="google")return <section className="partner-panel auth-panel auth-google-panel">
+  <div className="auth-head"><h2>Welcome to OneShotGS</h2><p>Sign in to find a study partner. Your profile stays connected to your account wherever you study.</p></div>
+  {error&&<p className="notice" role="alert">{error}</p>}
+  <button type="button" className="primary auth-google" disabled={busy||!client} onClick={()=>void googleSignIn()}>{busy?"Connecting to Google…":"Continue with Google →"}</button>
+  <button type="button" className="text-button auth-email-link" disabled={busy} onClick={()=>switchMode("login")}>Already use an email and password? Sign in</button>
+  <p className="auth-footnote">Google sign-in creates or restores your OneShotGS account. Your email is not shown to other aspirants. <a href="/privacy">Privacy policy</a>.</p>
+ </section>;
  const title=mode==="register"?"Create your account":mode==="resend"?"Verify your email":mode==="forgot"?"Reset your password":mode==="reset"?"Choose a new password":"Welcome back";
  return <section className="partner-panel auth-panel">
   <div className="auth-head"><h2>{title}</h2><p>{mode==="register"?"One account. Your study partnership, wherever you sign in.":mode==="resend"?"Request a new confirmation link for your existing account.":mode==="forgot"?"We'll send a reset link to your email.":mode==="reset"?"Choose a strong password for your account.":"Sign in to find a study partner and keep your profile across devices."}</p></div>
-  {(mode==="login"||mode==="register")&&<div className="auth-tabs" aria-label="Account access"><button type="button" aria-pressed={mode==="login"} className={mode==="login"?"active":""} onClick={()=>switchMode("login")} disabled={busy}>Sign in</button><button type="button" aria-pressed={mode==="register"} className={mode==="register"?"active":""} onClick={()=>switchMode("register")} disabled={busy}>Register</button></div>}
+  {(mode==="login"||mode==="register")&&<button type="button" className="text-button auth-back-google" onClick={()=>switchMode("google")} disabled={busy}>← Back to Google sign-in</button>}
   {error&&<p className="notice" role="alert">{error}</p>}
   {notice&&<p className="auth-notice" role="status">{notice}</p>}
   <form className="auth-form" onSubmit={submit}>
