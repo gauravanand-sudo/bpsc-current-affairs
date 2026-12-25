@@ -20,4 +20,10 @@ export const bpscSections:Record<BpscSectionId,BpscSection>={
 export const bpscQuizIds=["bihar-sep-oct-2026","national-nov-2026","national-oct-2026","national-sep-2026","national-aug-2026","surveyNational-mcq","surveyBihar-mcq","budgetNational-mcq","budgetBihar-mcq"] as const;
 export type BpscQuizId=typeof bpscQuizIds[number];
 export function isBpscQuizId(id:string):id is BpscQuizId{return (bpscQuizIds as readonly string[]).includes(id)}
-export const bpscQuizPath=(id:BpscQuizId)=>"/bpsc/quiz/"+id;
+export function bpscQuizPath(id:BpscQuizId){
+ const sectionId=(Object.keys(bpscSections) as BpscSectionId[]).find(key=>bpscSections[key].resources.some(pdf=>pdf.id===id));
+ if(!sectionId)throw new Error("BPSC quiz has no parent folder: "+id);
+ return bpscPaths[sectionId]+"/quiz/"+id;
+}
+export function bpscQuizParams(sectionId:BpscSectionId){return bpscSections[sectionId].resources.filter(pdf=>isBpscQuizId(pdf.id)).map(pdf=>({bank:pdf.id}))}
+

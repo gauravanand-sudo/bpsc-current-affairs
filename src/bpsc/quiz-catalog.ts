@@ -14,7 +14,7 @@ export function getBpscQuiz(id:string){
  if(!isBpscQuizId(id))return undefined;
  for(const [sectionId,section] of Object.entries(bpscSections)){
   const pdf=section.resources.find(r=>r.id===id);
-  if(pdf)return {id,pdf,section,sectionPath:bpscPaths[sectionId as BpscSectionId],questions:banks[id]};
+  if(pdf)return {id,pdf,section,sectionId:sectionId as BpscSectionId,sectionPath:bpscPaths[sectionId as BpscSectionId],questions:banks[id]};
  }
  return undefined;
 }
