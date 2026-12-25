@@ -1,0 +1,173 @@
+[
+  {
+    "bank": "bihar-sep-oct-2026",
+    "expected": 202,
+    "parsed": 202,
+    "sequential": true,
+    "topics": {
+      "Polity, Governance & Judiciary": 36,
+      "International News": 10,
+      "Economy, Industry & Infrastructure": 20,
+      "Policies & Schemes": 25,
+      "Agriculture & Rural Economy": 17,
+      "Education, Health & Science": 25,
+      "Environment, Wildlife & Tourism": 20,
+      "Art, Culture & Heritage": 15,
+      "Sports": 17,
+      "Awards, Rankings & Personalities": 17
+    },
+    "answer_text_missing": 0,
+    "explanation_missing": 104,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "national-nov-2026",
+    "expected": 359,
+    "parsed": 359,
+    "sequential": true,
+    "topics": {
+      "International Relations": 57,
+      "Polity & Governance": 54,
+      "Economy & Infrastructure": 54,
+      "Environment & Ecology": 40,
+      "Science & Defence": 44,
+      "Bihar Special": 29,
+      "Awards, Culture & Personalities": 52,
+      "Sports": 29
+    },
+    "answer_text_missing": 44,
+    "explanation_missing": 340,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "national-oct-2026",
+    "expected": 113,
+    "parsed": 113,
+    "sequential": true,
+    "topics": {
+      "India & international affairs": 18,
+      "Constitution & governance": 13,
+      "Welfare, agriculture & development": 13,
+      "Environment & geography": 12,
+      "Economy, indices & reports": 13,
+      "Science, technology & defence": 18,
+      "Heritage, awards & observances": 14,
+      "Sports & personalities": 12
+    },
+    "answer_text_missing": 2,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "national-sep-2026",
+    "expected": 108,
+    "parsed": 108,
+    "sequential": true,
+    "topics": {
+      "Bihar in focus": 10,
+      "International relations": 15,
+      "Polity & public programmes": 15,
+      "Economy, indices & social data": 16,
+      "Geography & environment": 14,
+      "Science, space & defence": 14,
+      "States, heritage & innovation": 12,
+      "Awards, sport & observances": 12
+    },
+    "answer_text_missing": 1,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "national-aug-2026",
+    "expected": 76,
+    "parsed": 76,
+    "sequential": true,
+    "topics": {
+      "Bihar, geography & environment": 14,
+      "International relations": 10,
+      "Polity & governance": 7,
+      "Schemes & national initiatives": 10,
+      "Economy, reports & indices": 10,
+      "Science, health & technology": 9,
+      "Defence, culture & states": 6,
+      "Awards, sports & observances": 10
+    },
+    "answer_text_missing": 1,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "surveyNational-mcq",
+    "expected": 54,
+    "parsed": 54,
+    "sequential": true,
+    "topics": {
+      "Growth, national income & Survey basics": 10,
+      "Inflation, fiscal policy & banking": 11,
+      "External sector & trade": 7,
+      "Agriculture, industry & infrastructure": 12,
+      "Employment, social sector & human development": 10,
+      "Strategic resilience & future growth": 4
+    },
+    "answer_text_missing": 8,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "surveyBihar-mcq",
+    "expected": 55,
+    "parsed": 55,
+    "sequential": true,
+    "topics": {
+      "Growth, per capita output & district disparities": 12,
+      "State finances & financial inclusion": 7,
+      "Agriculture, irrigation & allied sectors": 11,
+      "Enterprises, employment & tourism": 7,
+      "Transport, energy & digital governance": 6,
+      "Rural development, health & environment": 12
+    },
+    "answer_text_missing": 0,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "budgetNational-mcq",
+    "expected": 52,
+    "parsed": 52,
+    "sequential": true,
+    "topics": {
+      "Fiscal numbers & budget concepts": 11,
+      "Federal finance & Bihar": 11,
+      "Manufacturing, infrastructure & energy": 13,
+      "Agriculture, livelihoods & human capital": 8,
+      "Taxation & parliamentary procedure": 9
+    },
+    "answer_text_missing": 2,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  },
+  {
+    "bank": "budgetBihar-mcq",
+    "expected": 45,
+    "parsed": 45,
+    "sequential": true,
+    "topics": {
+      "Budget size, fiscal indicators & concepts": 10,
+      "Revenue, debt & fiscal federalism": 12,
+      "Sector priorities & scheme allocations": 10,
+      "Saat Nischay-3 & targeted budgeting": 13
+    },
+    "answer_text_missing": 3,
+    "explanation_missing": 0,
+    "mismatches": [],
+    "errors": []
+  }
+]

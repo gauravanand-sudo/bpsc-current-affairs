@@ -15,3 +15,9 @@ export const bpscSections:Record<BpscSectionId,BpscSection>={
  budgetNational:{"title":"Union Budget 2026–27","label":"National","description":"Union Budget 2026–27: 52 MCQs with answers for 72nd BPSC Prelims.","parent":["home","prelims","budget"],"children":[],"resources":[{"id":"budgetNational-mcq","title":"Union Budget 2026–27","url":"/pdfs/bpsc/72nd-prelims/union-budget-2026-27-mcq-bank.pdf","questions":52,"pages":13,"sourceNote":"Figures and answers follow the dates, estimates and source references stated in the PDF. No additional verification was performed during upload."}]},
  budgetBihar:{"title":"Bihar Budget 2026–27","label":"Bihar","description":"Bihar Budget 2026–27: 45 MCQs with answers for 72nd BPSC Prelims.","parent":["home","prelims","budget"],"children":[],"resources":[{"id":"budgetBihar-mcq","title":"Bihar Budget 2026–27","url":"/pdfs/bpsc/72nd-prelims/bihar-budget-2026-27-mcq-bank.pdf","questions":45,"pages":11,"sourceNote":"Figures and answers follow the dates, estimates and source references stated in the PDF. No additional verification was performed during upload."}]}
 };
+
+// Only explicitly imported resource IDs expose an interactive quiz.
+export const bpscQuizIds=["bihar-sep-oct-2026","national-nov-2026","national-oct-2026","national-sep-2026","national-aug-2026","surveyNational-mcq","surveyBihar-mcq","budgetNational-mcq","budgetBihar-mcq"] as const;
+export type BpscQuizId=typeof bpscQuizIds[number];
+export function isBpscQuizId(id:string):id is BpscQuizId{return (bpscQuizIds as readonly string[]).includes(id)}
+export const bpscQuizPath=(id:BpscQuizId)=>"/bpsc/quiz/"+id;

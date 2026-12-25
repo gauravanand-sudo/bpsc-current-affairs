@@ -385,3 +385,8 @@ footer nav a{font-size:12px}
 .exam-rail .exam-active:not([aria-current="page"]){color:var(--navy)}
 .exam-rail .exam-active:not([aria-current="page"]):hover{color:var(--accent)}
 .featured-grid--single{grid-template-columns:minmax(0,1fr);max-width:491px}
+
+/* BPSC: quiz is the primary action; original PDFs stay available for revision. */
+.bpsc-question{white-space:pre-line}
+.quiz-bottom>span{max-width:60%;overflow-wrap:anywhere;text-align:right;font-size:10px}
+.bpsc-resource-actions .primary{font-weight:700}

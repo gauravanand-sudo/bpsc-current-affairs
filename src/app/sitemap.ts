@@ -1,4 +1,4 @@
 import type {MetadataRoute} from "next";
 import {subjects,siteURL,chapterQuestions} from "@/traps/catalog";
-import {bpscPaths} from "@/bpsc/catalog";
-export default function sitemap():MetadataRoute.Sitemap{return ["/",...Object.values(bpscPaths),"/traps","/traps/revision",...subjects.flatMap(s=>["/traps/"+s.subject.id,...s.chapters.filter(c=>chapterQuestions(s,c.id).length).map(c=>"/traps/"+s.subject.id+"/"+c.id)]),"/privacy","/terms","/disclaimer","/contact"].map(path=>({url:siteURL+(path==="/"?"":path)}))}
+import {bpscPaths,bpscQuizIds,bpscQuizPath} from "@/bpsc/catalog";
+export default function sitemap():MetadataRoute.Sitemap{return ["/",...Object.values(bpscPaths),...bpscQuizIds.map(bpscQuizPath),"/traps","/traps/revision",...subjects.flatMap(s=>["/traps/"+s.subject.id,...s.chapters.filter(c=>chapterQuestions(s,c.id).length).map(c=>"/traps/"+s.subject.id+"/"+c.id)]),"/privacy","/terms","/disclaimer","/contact"].map(path=>({url:siteURL+(path==="/"?"":path)}))}
