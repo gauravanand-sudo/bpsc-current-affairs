@@ -53,12 +53,12 @@ function QuestionPalette({session,navigate}:{session:QuizSession;navigate:(index
 export default function QuizEngine({questions,title,bankId,initialFilter="all",variant="upsc"}:{questions:Question[];title:string;bankId:string;initialFilter?:Filter;variant?:"upsc"|"bpsc"}){
  const bpsc=variant==="bpsc";
  const [study,setStudy]=useState<Study>(EMPTY),[ready,setReady]=useState(false),[studyOK,setStudyOK]=useState(true),[sessionOK,setSessionOK]=useState(true);
- const [setupMode,setMode]=useState<Mode>("practice"),[setupNegative,setNegative]=useState(true),[setupFilter,setFilter]=useState<Filter>(initialFilter),[setupTopic,setTopic]=useState("all"),[setupLimit,setLimit]=useState("25");
+ const [setupMode,setMode]=useState<Mode>("practice"),[setupNegative,setNegative]=useState(true),[setupFilter,setFilter]=useState<Filter>(initialFilter),[setupTopic,setTopic]=useState("all");
  const [session,setSession]=useState<QuizSession|null>(null),[community,setCommunity]=useState<Community>(EMPTY_COMMUNITY),[confirmFinish,setConfirmFinish]=useState(false),[storageNotice,setStorageNotice]=useState(false);
  const sessionRef=useRef<QuizSession|null>(null),storageOKRef=useRef(true),titleRef=useRef<HTMLHeadingElement>(null),panelRef=useRef<HTMLElement>(null),finishRef=useRef<HTMLElement>(null);
  const key=sessionKey(bankId,initialFilter);
  const questionMap=useMemo(()=>new Map(questions.map(q=>[q.id,q])),[questions]);
- const mode=session?.mode??setupMode,negative=session?.negative??setupNegative,filter=session?.filter??setupFilter,topic=session?.topic??setupTopic,limit=session?.limit??setupLimit;
+ const mode=session?.mode??setupMode,negative=session?.negative??setupNegative,filter=session?.filter??setupFilter,topic=session?.topic??setupTopic;
  const phase=session?.phase??"setup",index=session?.index??0,selected=session?(session.answers[index]??session.drafts[index]):null;
  const items:Item[]=session?.items.map(item=>({q:questionMap.get(item.id)!,order:item.order}))??[];
  const attempts:Attempt[]=session?.answers.flatMap((answer,i)=>answer===null?[]:[{item:items[i],selected:answer,correct:answer!==SKIP&&answer===items[i].q.answer}])??[];
@@ -67,7 +67,7 @@ export default function QuizEngine({questions,title,bankId,initialFilter="all",v
    const restored=readSession(key,questions,bpsc),previous=sessionRef.current;
    setStudy(readStudy());if(!initial&&(!storageOKRef.current||sameSession(restored,previous)))return;
    sessionRef.current=restored;setSession(restored);setConfirmFinish(false);setCommunity(EMPTY_COMMUNITY);
-   if(restored){setMode(restored.mode);setNegative(restored.negative);setFilter(restored.filter);setTopic(restored.topic);setLimit(restored.limit)}
+   if(restored){setMode(restored.mode);setNegative(restored.negative);setFilter(restored.filter);setTopic(restored.topic)}
    if(!initial)setStorageNotice(true);
   }
   restore(true);setReady(true);
@@ -104,7 +104,7 @@ export default function QuizEngine({questions,title,bankId,initialFilter="all",v
  const topics=[...new Set(questions.map(q=>q.topic))];
  const candidates=questions.filter(q=>(topic==="all"||q.topic===topic)&&(filter==="all"||(filter==="unattempted"?!study.results[q.id]:filter==="mistakes"?study.results[q.id]?.lastCorrect===false:study.bookmarks.includes(q.id))));
  const attempted=questions.filter(q=>study.results[q.id]).length,mistakes=questions.filter(q=>study.results[q.id]?.lastCorrect===false).length,bookmarks=questions.filter(q=>study.bookmarks.includes(q.id)).length;
- const count=bpsc&&limit!=="all"?Math.min(Number(limit),candidates.length):candidates.length;
+ const count=candidates.length;
  function persist(next:Study){setStudy(next);setStudyOK(saveStudy(next))}
  function commit(next:QuizSession|null){sessionRef.current=next;storageOKRef.current=saveSession(key,next);setSessionOK(storageOKRef.current);setSession(next);setStorageNotice(false)}
  // A click from a stale duplicate tab must not overwrite the latest saved attempt.
@@ -112,13 +112,13 @@ export default function QuizEngine({questions,title,bankId,initialFilter="all",v
   if(!storageOKRef.current)return true;
   const saved=readSession(key,questions,bpsc);if(sameSession(saved,sessionRef.current))return true;
   sessionRef.current=saved;setSession(saved);setStudy(readStudy());setCommunity(EMPTY_COMMUNITY);setConfirmFinish(false);setStorageNotice(true);
-  if(saved){setMode(saved.mode);setNegative(saved.negative);setFilter(saved.filter);setTopic(saved.topic);setLimit(saved.limit)}
+  if(saved){setMode(saved.mode);setNegative(saved.negative);setFilter(saved.filter);setTopic(saved.topic)}
   return false;
  }
- function start(pool:Question[],respectLimit=true,retry?:Format){
+ function start(pool:Question[],retry?:Format){
   if(!checkLatest()||!pool.length||sessionRef.current?.phase==="running"||sessionRef.current?.phase==="paused")return;setConfirmFinish(false);
-  const picked=shuffle(pool).slice(0,bpsc&&respectLimit&&limit!=="all"?Number(limit):pool.length);
-  const next:QuizSession={version:2,id:crypto.randomUUID(),learnerId:sessionRef.current?.learnerId??getLearnerId(),mode:retry?"practice":mode,negative,filter,format:retry??filter,topic,limit,items:picked.map(q=>({id:q.id,order:bpsc?[...q.options.map((_,i)=>i),SKIP]:shuffle(q.options.map((_,i)=>i))})),answers:picked.map(()=>null),drafts:picked.map(()=>null),marked:picked.map(()=>false),index:0,phase:"running"};
+  const picked=shuffle(pool);
+  const next:QuizSession={version:2,id:crypto.randomUUID(),learnerId:sessionRef.current?.learnerId??getLearnerId(),mode:retry?"practice":mode,negative,filter,format:retry??filter,topic,limit:"all",items:picked.map(q=>({id:q.id,order:bpsc?[...q.options.map((_,i)=>i),SKIP]:shuffle(q.options.map((_,i)=>i))})),answers:picked.map(()=>null),drafts:picked.map(()=>null),marked:picked.map(()=>false),index:0,phase:"running"};
   setCommunity(EMPTY_COMMUNITY);if(retry)setMode("practice");commit(next);
  }
  function reattempt(){if(!checkLatest())return;const current=sessionRef.current;if(current?.phase!=="done")return;setConfirmFinish(false);setCommunity(EMPTY_COMMUNITY);commit(restartSession(current,crypto.randomUUID()))}
@@ -150,7 +150,6 @@ export default function QuizEngine({questions,title,bankId,initialFilter="all",v
   <div className="settings">
    <label>Topic<select aria-label="Topic" value={topic} onChange={e=>setTopic(e.target.value)}><option value="all">All topics</option>{topics.map(t=><option key={t}>{t}</option>)}</select></label>
    <label>Question selection<select aria-label="Question selection" value={filter} onChange={e=>setFilter(e.target.value as Filter)}><option value="all">All questions</option>{bpsc&&<option value="unattempted">Unattempted ({questions.length-attempted})</option>}<option value="mistakes">Mistake notebook ({mistakes})</option><option value="bookmarks">Bookmarks ({bookmarks})</option></select></label>
-   {bpsc&&<label>Questions per test<select aria-label="Questions per test" value={limit} onChange={e=>setLimit(e.target.value)}><option value="10">10 questions</option><option value="25">25 questions</option><option value="50">50 questions</option><option value="all">All matching questions</option></select></label>}
    <fieldset><legend>Mode</legend><label className="radio-label"><input type="radio" name="mode" checked={mode==="practice"} onChange={()=>setMode("practice")}/> Practice — immediate {bpsc?"answers":"explanations"}</label><label className="radio-label"><input type="radio" name="mode" checked={mode==="exam"} onChange={()=>setMode("exam")}/> Exam — review after finishing</label>{mode==="exam"&&<label className="radio-label"><input type="checkbox" checked={negative} onChange={e=>setNegative(e.target.checked)}/> Negative marking ({bpsc?"−⅓":"−⅔"} for wrong answers)</label>}</fieldset>
   </div>
   <button className="primary" onClick={()=>start(candidates)} disabled={!candidates.length}>Begin {mode==="exam"?"test":"practice"} ({count}) →</button>
@@ -164,7 +163,7 @@ export default function QuizEngine({questions,title,bankId,initialFilter="all",v
    <div className="score-grid"><div><strong>{result.correct}/{attempts.length}</strong><span>Correct answers</span></div><div><strong>{result.accuracy}%</strong><span>Accuracy</span></div><div><strong>{Number(result.marks.toFixed(2))}/{attempts.length*(bpsc?1:2)}</strong><span>Marks</span></div></div>
    <div className="community-best"><span>Highest score · same test format</span><strong>{community.highestScore===null?(community.error?"Unavailable":"—"):Number(community.highestScore.toFixed(2))+" / "+(attempts.length*(bpsc?1:2))}</strong></div>
    <p>{result.wrong} incorrect{" · "+skips.length+" skipped"} · {mode==="exam"&&negative?"Negative marking applied":"No negative marking"}</p>
-   <div className="button-row"><button className="primary" onClick={reattempt}>Reattempt test</button>{incorrect.length>0&&<button className="secondary" onClick={()=>start(incorrect,false,"retry-incorrect")}>Retry incorrect ({incorrect.length})</button>}{skips.length>0&&<button className="secondary" onClick={()=>start(skips,false,"retry-skipped")}>Retry skipped ({skips.length})</button>}<button className="secondary" onClick={reset}>Choose another test</button></div>
+   <div className="button-row"><button className="primary" onClick={reattempt}>Reattempt test</button>{incorrect.length>0&&<button className="secondary" onClick={()=>start(incorrect,"retry-incorrect")}>Retry incorrect ({incorrect.length})</button>}{skips.length>0&&<button className="secondary" onClick={()=>start(skips,"retry-skipped")}>Retry skipped ({skips.length})</button>}<button className="secondary" onClick={reset}>Choose another test</button></div>
    <ReviewResults key={session!.id} attempts={attempts} marked={session!.marked} bpsc={bpsc} community={community}/>
 
   </section>
