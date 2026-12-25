@@ -515,3 +515,16 @@ body:has(.quiz-panel[aria-label="Question paper"]) .site-visits{display:none}
 .quiz-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.quiz-actions button{min-height:42px;white-space:nowrap}.quiz-actions button:last-child{margin-left:auto}.quiz-bottom:has(.finish-test){gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:9px;margin-top:12px}.finish-test{min-height:37px;color:var(--accent);border-color:#C9A6AC;font-size:12px;white-space:nowrap}
 @media(max-width:480px){.palette-grid{grid-template-columns:repeat(auto-fill,minmax(35px,1fr));max-height:109px;gap:5px}.palette-cell{height:34px}.question-palette{padding:6px 8px 8px}.palette-legend{gap:4px 9px}.quiz-actions{gap:6px}.quiz-actions button{padding:7px 10px;font-size:12px}.quiz-bottom .saved-session{font-size:10px}}
 .finish-confirm{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:12px;margin-top:10px}.finish-confirm h3{margin:0 0 5px;font-size:15px}.finish-confirm p{font-size:12px;color:var(--muted);margin:3px 0 8px}
+
+
+/* One compact update signal. A slow, non-flashing glow respects reduced motion. */
+.daily-update{display:flex;justify-content:center;align-items:center;gap:7px;width:max-content;max-width:100%;margin:11px auto 0;padding:5px 11px;color:#D1FAE9;background:#153C45;border:1px solid #4BA58A;border-radius:999px;font-size:11px;line-height:1.25;font-weight:650;letter-spacing:.035em;box-shadow:0 0 9px #58D2A826}
+.daily-update-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#86F8C6;box-shadow:0 0 9px #72EDB8;animation:daily-glow 3s ease-in-out infinite}
+@keyframes daily-glow{0%,100%{box-shadow:0 0 3px #72EDB8}50%{box-shadow:0 0 11px 2px #72EDB8}}
+.bpsc-content .daily-update{margin:2px 0 12px}
+@media(prefers-reduced-motion:reduce){.daily-update-dot{animation:none}}
+html:has(.quiz-panel[aria-label="Question paper"]),body:has(.quiz-panel[aria-label="Question paper"]){overscroll-behavior-y:contain}
+.quiz-loading{min-height:140px;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}.review-head h3{margin:0;font-size:15px}.review-head select{width:auto;max-width:58%;font-size:12px;min-height:38px}
+.review-row{border-top:1px solid var(--rule)}.review-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;min-height:45px;border:0;background:transparent;color:var(--ink);padding:8px 2px;font-size:13px;font-weight:650}.review-summary>span:last-child{white-space:nowrap;font-size:11px}.review-detail{padding:3px 2px 12px;font-size:14px}.review-pages{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-size:11px}.review-pages button{padding:6px 10px;min-height:36px;font-size:12px}
+@media(max-width:480px){.review-head select{max-width:60%}.daily-update{margin-top:9px}.review-summary{font-size:12px}}

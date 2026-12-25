@@ -1,5 +1,6 @@
 import type {Metadata} from "next";
 import Link from "next/link";
+import DailyUpdate from "@/components/DailyUpdate";
 import {bpscPaths,bpscSections,isBpscQuizId,bpscQuizPath,type BpscSectionId} from "./catalog";
 
 export function bpscMetadata(id:BpscSectionId):Metadata {
@@ -15,6 +16,7 @@ export default function BpscSection({id}:{id:BpscSectionId}) {
  return <div className="content bpsc-content">
    <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>{section.parent.map(parent=><span key={parent}> / <Link href={bpscPaths[parent]}>{bpscSections[parent].label}</Link></span>)} / <span aria-current="page">{section.label}</span></nav>
    <h1 className="page-title">{section.title}</h1>
+   <DailyUpdate/>
    {section.children.length>0&&<div className="directory">{section.children.map(child=><Link className="directory-row" href={bpscPaths[child]} key={child}><div><h2>{bpscSections[child].label}</h2></div><span><b aria-hidden="true">→</b></span></Link>)}</div>}
    {section.resources.map(pdf=><article className="bpsc-resource" aria-labelledby={pdf.id+"-title"} key={pdf.id}>
       <div><h2 id={pdf.id+"-title"}>{pdf.title}</h2><p className="bpsc-meta">{pdf.questions} MCQs{isBpscQuizId(pdf.id)?"":" · "+pdf.pages+" pages · PDF"}</p>{pdf.description&&<p className="bpsc-meta">{pdf.description}</p>}</div>
@@ -23,3 +25,4 @@ export default function BpscSection({id}:{id:BpscSectionId}) {
    {notes.length>0&&<aside className="bpsc-section-note" aria-label="Source information">{notes.map(note=><p key={note}>{note}</p>)}</aside>}
  </div>;
 }
+

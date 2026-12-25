@@ -1,0 +1,1 @@
+export default function DailyUpdate(){return <div className="daily-update" aria-label="Updating every day"><span className="daily-update-dot" aria-hidden="true"/><span>Updating every day</span></div>}
