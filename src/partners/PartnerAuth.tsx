@@ -93,7 +93,7 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
  async function signOut(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;setSession(null);switchMode("google")}catch{setError("Unable to sign out. Try again.")}finally{setBusy(false)}}
  if(!ready)return <section className="partner-panel quiz-loading" role="status">Loading your account…</section>;
  if(session&&mode!=="reset")return <div className="partner-stack">
-  <div className="partner-account"><span>Signed in <strong>{session.user.email??"OneShotGS account"}</strong></span><button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div>
+  <div className="partner-account"><span>Signed in to <strong>OneShotGS</strong></span><button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div>
   {error&&<p className="notice" role="alert">{error}</p>}
   <PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired}/>
  </div>;

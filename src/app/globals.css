@@ -569,3 +569,32 @@ html:has(.quiz-panel[aria-label="Question paper"]),body:has(.quiz-panel[aria-lab
 .auth-links{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}.auth-links .text-button{font-size:12px;text-align:left}
 
 .auth-google-panel .auth-head{margin-bottom:20px}.auth-google{display:flex;width:100%;justify-content:center;min-height:47px}.auth-email-link{display:block;margin:15px auto 0;font-size:12px}.auth-back-google{display:block;margin:0 0 15px;font-size:12px}.auth-google-panel .auth-footnote{border-top:1px solid var(--rule);padding-top:12px}
+
+/* Study partner: the same quiet publication-inspired surfaces as the exam hubs. */
+.partner-content{max-width:680px}
+.partner-content>.page-title{font-size:clamp(26px,4.6vw,39px);margin-bottom:14px}
+.partner-stack{gap:12px}
+.partner-account{border-bottom:1px solid var(--rule);padding:5px 0 10px;margin-bottom:2px}
+.partner-panel{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:19px 21px}
+.partner-profile{background:var(--surface);border-color:var(--rule)}
+.partner-profile .partner-panel-head{margin:0}
+.partner-profile h2{font-size:23px;margin:5px 0 3px}
+.partner-state{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:650;color:var(--navy);letter-spacing:.02em}
+.partner-state>span{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.partner-profile .partner-plan-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.partner-match-count{color:var(--muted);font-size:14px;font-weight:500}
+.partner-list{gap:0;border-top:1px solid var(--rule)}
+.partner-list .partner-card{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;padding:13px 1px}
+.partner-card-copy{min-width:0}
+.partner-reasons{gap:4px 8px}
+.partner-reasons span{border:0;border-radius:0;background:transparent;padding:0;color:var(--muted);font-weight:600;font-size:11px}
+.partner-reasons span+span:before{content:"·";margin-right:8px}
+.partner-empty{border:0;border-top:1px solid var(--rule);border-radius:0;padding:16px 0 5px}
+.partner-today{font-size:12px;font-weight:650;color:var(--navy);margin:16px 0 5px}
+.partner-checkins{margin:0 0 12px;background:var(--surface)}
+.partner-checkin-actions button{min-height:41px}
+.partner-footer{align-items:flex-start;gap:8px}
+.partner-footer button{flex:none}
+.auth-google-panel{background:var(--paper);border-radius:12px}
+.auth-google{gap:10px;letter-spacing:0}
+@media(max-width:480px){.partner-content>.page-title{font-size:27px}.partner-panel{padding:15px 13px}.partner-profile h2{font-size:20px}.partner-list .partner-card{padding:11px 0}.partner-card .secondary{min-height:40px}.partner-reasons span{font-size:10px}.partner-footer{font-size:10px}.auth-panel{padding:20px 17px}}
