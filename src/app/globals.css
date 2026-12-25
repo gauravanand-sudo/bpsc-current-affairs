@@ -541,3 +541,27 @@ html:has(.quiz-panel[aria-label="Question paper"]),body:has(.quiz-panel[aria-lab
 .early-access strong{font-weight:680;color:var(--accent)}
 .made-with-love{margin:0;font-size:11px;line-height:1.4;font-weight:500;color:var(--muted);text-align:center}
 @media(max-width:670px){.masthead{min-height:66px;padding:5px 0 7px;gap:3px}.early-access{font-size:10px;column-gap:4px}.made-with-love{font-size:10px}}
+
+/* Clear matching reasons and compact account access. */
+.partner-content{max-width:680px}
+.partner-panel{padding:20px 22px}
+.partner-panel-head h2{font-size:20px;letter-spacing:-.035em}
+.partner-form{gap:15px 16px}
+.partner-reasons{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px}
+.partner-reasons span{font-size:10px;font-weight:650;color:var(--navy);padding:3px 7px;background:var(--paper);border:1px solid var(--rule);border-radius:5px}
+.auth-panel{max-width:435px;margin:20px auto 0;padding:25px 28px}
+.auth-head h2{font-size:25px;letter-spacing:-.045em;line-height:1.2;margin:0 0 7px}
+.auth-head p{font-size:13px;color:var(--muted);margin:0 0 17px}
+.auth-tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:17px}
+.auth-tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 10px;font-size:13px;font-weight:650;min-height:40px;border-bottom:2px solid transparent}
+.auth-tabs button.active{color:var(--navy);border-bottom-color:var(--navy)}
+.auth-form{display:grid;gap:13px}
+.auth-form label{display:grid;gap:6px;font-weight:650;font-size:12px}
+.auth-form input{width:100%;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 11px;font-size:15px;color:var(--ink);min-height:44px}
+.auth-form .primary{width:100%;justify-content:center;margin-top:3px}
+.auth-forgot{justify-self:end;font-size:12px}
+.auth-notice{border:1px solid var(--rule);background:var(--surface);padding:10px 12px;border-radius:8px;color:var(--navy);font-size:12px;margin:0 0 12px}
+.auth-footnote{color:var(--muted);font-size:11px;margin:16px 0 0;line-height:1.5;text-align:center}
+.partner-account{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 0;color:var(--muted);font-size:12px}
+.partner-account span{overflow-wrap:anywhere;min-width:0}.partner-account strong{color:var(--navy);font-weight:650}.partner-account button{flex:none}
+@media(max-width:480px){.partner-panel{padding:15px 13px}.partner-panel-head h2{font-size:17px}.partner-form{gap:12px 9px}.partner-form .primary{justify-self:stretch}.auth-panel{padding:20px 17px}.auth-head h2{font-size:23px}}
