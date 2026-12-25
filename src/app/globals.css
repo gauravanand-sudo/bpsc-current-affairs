@@ -478,3 +478,12 @@ body:has(.quiz-panel[aria-label="Question paper"]) .site-visits{display:none}
  .countdown-clock small{font-size:9px}
  .site-visits{font-size:10px}
 }
+
+
+/* Telegram notes access: one focused action without another homepage section. */
+.notes-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.featured-notes .telegram-cta{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.featured-notes .telegram-cta:hover{background:#254976;border-color:#254976;color:var(--paper)}
+.featured-notes .telegram-cta:focus-visible{outline-color:var(--accent)}
+.notes-release{font-size:12px;font-weight:550;color:var(--muted);white-space:nowrap}
+@media(max-width:670px){.notes-actions{gap:9px 12px}.notes-release{font-size:11px}}
