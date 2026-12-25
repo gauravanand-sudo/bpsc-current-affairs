@@ -13,7 +13,7 @@ export default function BpscQuizPage({bank,sectionId}:{bank:string;sectionId:Bps
  const quiz=getBpscQuiz(bank);if(!quiz||quiz.sectionId!==sectionId)notFound();
  return <div className="content">
   <nav className="breadcrumbs" aria-label="Breadcrumb">{[...quiz.section.parent,sectionId].map((key,i)=><span key={key}>{i>0?" / ":""}<Link href={bpscPaths[key]}>{bpscSections[key].label}</Link></span>)} / <span aria-current="page">Quiz</span></nav>
-  <h1 className="page-title">{quiz.pdf.title}</h1><p className="lede">Answer keys and available explanations follow the supplied PDF. Practice scoring: +1 for correct, optional −⅓ for wrong, zero for skipped.</p>
+  <h1 className="page-title">{quiz.pdf.title}</h1><p className="lede">+1 correct · −⅓ wrong (optional in exam mode) · 0 skipped. Answers follow the PDF; not independently fact-checked.</p>
   <QuizEngine questions={quiz.questions} title={quiz.pdf.title} variant="bpsc"/>
  </div>;
 }

@@ -18,7 +18,7 @@ function Explain({attempt,bpsc}:{attempt:Attempt;bpsc:boolean}){
    <h3>Statement-wise explanation</h3><ol>{q.explanations.map((text,i)=><li key={i}>{text}</li>)}</ol>
    <div className="trap"><h3>The trap</h3><p>{q.trap}</p></div><h3>Revision takeaway</h3><p>{q.takeaway}</p>
   </>}
-  <p className="reference">Source: <a href={q.reference.url} target="_blank" rel="noopener noreferrer">{q.reference.label} ↗</a><br/>{q.id} · {q.verification.status}</p>
+  <p className="reference">Source: <a href={q.reference.url} title={q.reference.label} target="_blank" rel="noopener noreferrer">{bpsc?"Original PDF":q.reference.label} ↗</a>{bpsc&&" · PDF answer key; not independently fact-checked."}</p>
  </section>
 }
 export default function QuizEngine({questions,title,initialFilter="all",variant="upsc"}:{questions:Question[];title:string;initialFilter?:Filter;variant?:"upsc"|"bpsc"}){
@@ -71,7 +71,7 @@ export default function QuizEngine({questions,title,initialFilter="all",variant=
   const result=bpsc?scoreBpsc(attempts,mode==="exam"&&negative):score(attempts,mode==="exam"&&negative);
   const incorrect=attempts.filter(a=>!a.correct&&a.selected!==SKIP).map(a=>a.item.q),skips=attempts.filter(a=>a.selected===SKIP).map(a=>a.item.q);
   return <section className="quiz-panel">{warning}
-   <div className="panel-head"><h2 tabIndex={-1} ref={titleRef}>Test complete</h2><span>{mode==="exam"?"EXAM":"PRACTICE"}</span></div>
+   <div className="panel-head"><h2 tabIndex={-1} ref={titleRef}>Test complete</h2><span>{mode==="exam"?"Exam":"Practice"}</span></div>
    <div className="score-grid"><div><strong>{result.correct}/{attempts.length}</strong><span>Correct answers</span></div><div><strong>{result.accuracy}%</strong><span>Accuracy</span></div><div><strong>{Number(result.marks.toFixed(2))}/{attempts.length*(bpsc?1:2)}</strong><span>Marks</span></div></div>
    <p>{result.wrong} incorrect{bpsc?" · "+skips.length+" skipped":""} · {mode==="exam"&&negative?"Negative marking applied":"No negative marking"}</p>
    <div className="button-row">{incorrect.length>0&&<button className="primary" onClick={()=>{setMode("practice");start(incorrect,false)}}>Retry incorrect ({incorrect.length})</button>}{bpsc&&skips.length>0&&<button className="secondary" onClick={()=>{setMode("practice");start(skips,false)}}>Retry skipped ({skips.length})</button>}<button className="secondary" onClick={reset}>Choose another test</button></div>
@@ -80,13 +80,13 @@ export default function QuizEngine({questions,title,initialFilter="all",variant=
  }
  const item=items[index],q=item.q,current=attempts[index],submitted=!!current;
  return <section className="quiz-panel" aria-label="Question paper">
-  {warning}<div className="panel-head"><span>{mode==="practice"?"PRACTICE MODE":"EXAM MODE"} · {index+1} / {items.length}</span><button className="text-button" aria-pressed={study.bookmarks.includes(q.id)} onClick={()=>persist(toggleBookmark(study,q.id))}>{study.bookmarks.includes(q.id)?"Saved ✓":"Bookmark +"}</button></div>
+  {warning}<div className="panel-head"><span>{mode==="practice"?"Practice":"Exam"} · {index+1} / {items.length}</span><button className="text-button" aria-pressed={study.bookmarks.includes(q.id)} onClick={()=>persist(toggleBookmark(study,q.id))}>{study.bookmarks.includes(q.id)?"Saved ✓":"Bookmark +"}</button></div>
   <progress className="question-progress" value={index+(submitted?1:0)} max={items.length}/>
   <p className="eyebrow topic">{q.topic}{q.difficulty?" · "+q.difficulty:""}</p>
   <h2 className={"question-title"+(bpsc?" bpsc-question":"")} tabIndex={-1} ref={titleRef}>{q.question}</h2>
   {q.statements.length>0&&<ol className="statements">{q.statements.map((s,i)=><li key={i}>{s}</li>)}</ol>}
   <fieldset className="options"><legend className="sr-only">Select one answer</legend>{item.order.map((original,display)=><label key={original} className={"option "+(selected===original?"selected ":"")+(submitted&&mode==="practice"?(original===q.answer?"correct-option":selected===original&&original!==SKIP?"wrong-option":""):"")}><input type="radio" name="answer" value={original} checked={selected===original} onChange={()=>setSelected(original)} disabled={submitted}/><span className="letter">{String.fromCharCode(65+display)}.</span><span>{original===SKIP?"Skip / Do not attempt":q.options[original]}</span>{submitted&&mode==="practice"&&original===q.answer&&<strong className="option-indicator">Correct</strong>}</label>)}</fieldset>
   {!submitted?<button className="primary" onClick={submit} disabled={selected===null}>{mode==="exam"&&index===items.length-1?"Finish test":"Submit answer"} →</button>:<><Explain attempt={current} bpsc={bpsc}/><button className="primary" onClick={()=>advance(attempts)}>{index+1===items.length?"See results":"Next question"} →</button></>}
-  <div className="quiz-bottom"><button className="text-button neutral" onClick={()=>{if(window.confirm("Leave this test? Submitted practice answers are retained; unfinished exam answers are not."))reset()}}>Exit test</button><span>{q.id}</span></div>
+  <div className="quiz-bottom"><button className="text-button neutral" onClick={()=>{if(window.confirm("Leave this test? Submitted practice answers are retained; unfinished exam answers are not."))reset()}}>Exit test</button></div>
  </section>
 }
