@@ -393,6 +393,8 @@ footer nav a{font-size:12px}
 
 /* Production polish — original logo, colors and compact navigation retained. */
 body{position:relative;isolation:isolate}
+/* Give the multiply-blended logo an explicit paper backdrop inside the isolated page. */
+.brand{background:var(--paper);isolation:isolate}
 body::before,body::after{
  content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
  width:clamp(310px,48vw,720px);aspect-ratio:1;border:1px solid #579EBC26;
