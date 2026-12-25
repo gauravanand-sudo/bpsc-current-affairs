@@ -451,3 +451,30 @@ body:has(.quiz-panel[aria-label="Question paper"])::after{display:none}
  .featured-grid>.featured-test,.featured-grid>.featured-test::before,.directory,.bpsc-resource{animation:none}
  .featured-cta,.primary,.secondary,.directory-row,.exam-active,.option,.featured-cta span,.directory-row b{transition:none}
 }
+
+
+/* A quiet, compact countdown and aggregate visitor count. */
+.exam-countdowns{display:flex;align-items:center;justify-content:center;gap:20px 38px;margin:13px auto 0;width:min(100%,1000px);font-variant-numeric:tabular-nums}
+.exam-countdown{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);line-height:1.45;white-space:nowrap}
+.countdown-label{font-weight:650;color:var(--muted)}
+.countdown-date{font-weight:400;margin-left:2px}
+.countdown-clock{min-width:105px;color:var(--muted);font-size:12px;font-weight:500}
+.countdown-clock strong{font-size:13px;font-weight:660;color:var(--navy)}
+.countdown-clock small{font-size:10px;margin-left:1px;color:var(--muted)}
+.countdown-current .countdown-label{color:var(--navy)}
+.site-visits{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.site-visits strong{color:var(--navy);font-weight:650}
+.live-visits{display:inline-flex;align-items:center;gap:4px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--rule);display:inline-block}
+.live-dot.is-live{background:var(--sky)}
+.visit-separator{color:var(--muted)}
+footer:has(.site-visits){display:flex;flex-direction:column;align-items:center;gap:7px}
+body:has(.quiz-panel[aria-label="Question paper"]) .site-visits{display:none}
+@media(max-width:670px){
+ .exam-countdowns{gap:12px;justify-content:center;margin-top:11px}
+ .exam-countdown{flex-direction:column;align-items:flex-start;gap:1px;font-size:10px}
+ .countdown-clock{min-width:0;font-size:11px}
+ .countdown-clock strong{font-size:12px}
+ .countdown-clock small{font-size:9px}
+ .site-visits{font-size:10px}
+}

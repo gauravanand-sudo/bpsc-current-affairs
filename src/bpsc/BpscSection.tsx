@@ -10,8 +10,8 @@ export function bpscMetadata(id:BpscSectionId):Metadata {
 export default function BpscSection({id}:{id:BpscSectionId}) {
  const section=bpscSections[id];
  const notes=[...new Set(section.resources.map(pdf=>pdf.sourceNote==="Figures and answers follow the dates, estimates and source references stated in the PDF. No additional verification was performed during upload."
-   ?"Figures and answers follow the source dates and estimates in the PDFs; not independently fact-checked."
-   :pdf.sourceNote??"Answers follow the source PDFs; current-affairs claims have not been independently fact-checked."))];
+   ?"Figures and answers follow the dates and estimates in the source PDFs."
+   :pdf.sourceNote??"Answers follow the source PDFs."))];
  return <div className="content bpsc-content">
    <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>{section.parent.map(parent=><span key={parent}> / <Link href={bpscPaths[parent]}>{bpscSections[parent].label}</Link></span>)} / <span aria-current="page">{section.label}</span></nav>
    <h1 className="page-title">{section.title}</h1>

@@ -18,7 +18,7 @@ function Explain({attempt,bpsc}:{attempt:Attempt;bpsc:boolean}){
    <h3>Statement-wise explanation</h3><ol>{q.explanations.map((text,i)=><li key={i}>{text}</li>)}</ol>
    <div className="trap"><h3>The trap</h3><p>{q.trap}</p></div><h3>Revision takeaway</h3><p>{q.takeaway}</p>
   </>}
-  <p className="reference">Source: <a href={q.reference.url} title={q.reference.label} target="_blank" rel="noopener noreferrer">{bpsc?"Original PDF":q.reference.label} ↗</a>{bpsc&&" · PDF answer key; not independently fact-checked."}</p>
+  <p className="reference">Source: <a href={q.reference.url} title={q.reference.label} target="_blank" rel="noopener noreferrer">{bpsc?"Original PDF":q.reference.label} ↗</a></p>
  </section>
 }
 export default function QuizEngine({questions,title,initialFilter="all",variant="upsc"}:{questions:Question[];title:string;initialFilter?:Filter;variant?:"upsc"|"bpsc"}){
