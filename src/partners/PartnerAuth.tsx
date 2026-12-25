@@ -13,17 +13,21 @@ function getAuthClient(){
  browserClient=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit",storageKey:"oneshotgs-account-v1"}});
  return browserClient;
 }
-type Mode="login"|"register"|"forgot"|"reset";
+type Mode="login"|"register"|"forgot"|"reset"|"resend";
 const safeMessage=(mode:Mode,error:{message:string;code?:string})=>{
- if(error.code==="email_not_confirmed")return "Please verify your email before signing in.";
+ if(error.code==="email_not_confirmed")return "Your email is not verified yet. Check your inbox and spam folder, or request a new verification link below.";
  if(error.code==="invalid_credentials")return "Email or password is incorrect.";
- if(error.code==="over_email_send_rate_limit"||error.code==="over_request_rate_limit")return "Too many attempts. Please wait and try again.";
+ if(error.code==="over_email_send_rate_limit"||error.code==="over_request_rate_limit")return "Email delivery is temporarily rate-limited. Please wait before making another request.";
+ if(error.code==="email_address_not_authorized")return "Verification email delivery is not yet available for this address. Please contact OneShotGS support.";
  if(mode==="register"&&error.code==="weak_password")return "Choose a stronger password.";
  if(mode==="register"&&error.code==="user_already_exists")return "If this email already has an account, sign in or reset your password.";
  return error.message.includes("Email address")?"Please check your email address and try again.":mode==="login"?"Unable to sign in. Check your email and password, then try again.":"Unable to complete this request. Please try again later.";
 };
 export default function PartnerAuth({initialExam}:{initialExam:Exam}){
  const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<Mode>("login"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [resendUntil,setResendUntil]=useState(0),[clock,setClock]=useState(0);
+ const remaining=Math.max(0,Math.ceil((resendUntil-clock)/1000));
+ useEffect(()=>{if(resendUntil<=Date.now())return;setClock(Date.now());const id=window.setInterval(()=>{const now=Date.now();setClock(now);if(now>=resendUntil)window.clearInterval(id)},1000);return()=>window.clearInterval(id)},[resendUntil]);
  useEffect(()=>{
   try{
    const c=getAuthClient();setClient(c);
@@ -43,7 +47,7 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
  const onExpired=useCallback(async()=>{if(client)await client.auth.signOut({scope:"local"}).catch(()=>{});setSession(null);setMode("login");setError("Please sign in again to continue.")},[client]);
  function switchMode(next:Mode){setMode(next);setPassword("");setNotice("");setError("")}
  async function submit(e:React.FormEvent<HTMLFormElement>){
-  e.preventDefault();if(!client||busy)return;
+  e.preventDefault();if(!client||busy||(mode==="resend"&&remaining>0))return;
   setBusy(true);setError("");setNotice("");
   try{
    const redirectTo=new URL("/partner?exam="+initialExam,window.location.origin).toString();
@@ -51,10 +55,14 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
     const {data,error}=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:redirectTo}});
     if(error)setError(safeMessage(mode,error));
     else if(data.session){setSession(data.session);setMode("login");setPassword("")}
-    else{setNotice("Check your email for a confirmation link. Once confirmed, sign in with your password.");setMode("login");setPassword("")}
+    else{setNotice("Check your inbox and spam folder for a confirmation link. Once confirmed, sign in with your password. If it does not arrive, use Resend verification email.");setMode("login");setPassword("");setClock(Date.now());setResendUntil(Date.now()+60000)}
    }else if(mode==="login"){
     const {data,error}=await client.auth.signInWithPassword({email:email.trim(),password});
     if(error)setError(safeMessage(mode,error));else{setSession(data.session);setPassword("")}
+   }else if(mode==="resend"){
+    const {error}=await client.auth.resend({type:"signup",email:email.trim(),options:{emailRedirectTo:redirectTo}});
+    setClock(Date.now());setResendUntil(Date.now()+(error?.code==="over_email_send_rate_limit"?15*60*1000:60000));
+    if(error)setError(safeMessage(mode,error));else setNotice("If your account needs verification, another confirmation link has been requested. Check your inbox or spam folder. You can sign in once it is verified.");
    }else if(mode==="forgot"){
     const {error}=await client.auth.resetPasswordForEmail(email.trim(),{redirectTo});
     if(error)setError(safeMessage(mode,error));else{setNotice("If an account exists for this email, you will receive a password reset link.");setMode("login");setPassword("")}
@@ -71,18 +79,18 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
   {error&&<p className="notice" role="alert">{error}</p>}
   <PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired}/>
  </div>;
- const title=mode==="register"?"Create your account":mode==="forgot"?"Reset your password":mode==="reset"?"Choose a new password":"Welcome back";
+ const title=mode==="register"?"Create your account":mode==="resend"?"Verify your email":mode==="forgot"?"Reset your password":mode==="reset"?"Choose a new password":"Welcome back";
  return <section className="partner-panel auth-panel">
-  <div className="auth-head"><h2>{title}</h2><p>{mode==="register"?"One account. Your study partnership, wherever you sign in.":mode==="forgot"?"We'll send a reset link to your email.":mode==="reset"?"Choose a strong password for your account.":"Sign in to find a study partner and keep your profile across devices."}</p></div>
+  <div className="auth-head"><h2>{title}</h2><p>{mode==="register"?"One account. Your study partnership, wherever you sign in.":mode==="resend"?"Request a new confirmation link for your existing account.":mode==="forgot"?"We'll send a reset link to your email.":mode==="reset"?"Choose a strong password for your account.":"Sign in to find a study partner and keep your profile across devices."}</p></div>
   {(mode==="login"||mode==="register")&&<div className="auth-tabs" aria-label="Account access"><button type="button" aria-pressed={mode==="login"} className={mode==="login"?"active":""} onClick={()=>switchMode("login")} disabled={busy}>Sign in</button><button type="button" aria-pressed={mode==="register"} className={mode==="register"?"active":""} onClick={()=>switchMode("register")} disabled={busy}>Register</button></div>}
   {error&&<p className="notice" role="alert">{error}</p>}
   {notice&&<p className="auth-notice" role="status">{notice}</p>}
   <form className="auth-form" onSubmit={submit}>
    {mode!=="reset"&&<label>Email<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>}
-   {mode!=="forgot"&&<label>{mode==="reset"?"New password":"Password"}<input type="password" autoComplete={mode==="login"?"current-password":"new-password"} required minLength={mode==="login"?1:8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==="login"?"Your password":"At least 8 characters"}/></label>}
-   {mode==="login"&&<button type="button" className="text-button auth-forgot" onClick={()=>switchMode("forgot")} disabled={busy}>Forgot password?</button>}
-   <button type="submit" className="primary" disabled={busy||!client}>{busy?"Please wait…":mode==="login"?"Sign in →":mode==="register"?"Create account →":mode==="forgot"?"Send reset link":"Update password"}</button>
-   {mode==="forgot"&&<button type="button" className="text-button" onClick={()=>switchMode("login")} disabled={busy}>Back to sign in</button>}
+   {mode!=="forgot"&&mode!=="resend"&&<label>{mode==="reset"?"New password":"Password"}<input type="password" autoComplete={mode==="login"?"current-password":"new-password"} required minLength={mode==="login"?1:8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==="login"?"Your password":"At least 8 characters"}/></label>}
+   {mode==="login"&&<div className="auth-links"><button type="button" className="text-button" onClick={()=>switchMode("resend")} disabled={busy}>Resend verification email</button><button type="button" className="text-button" onClick={()=>switchMode("forgot")} disabled={busy}>Forgot password?</button></div>}
+   <button type="submit" className="primary" disabled={busy||!client||(mode==="resend"&&remaining>0)}>{busy?"Please wait…":mode==="login"?"Sign in →":mode==="register"?"Create account →":mode==="resend"?(remaining>0?"Wait "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0"):"Resend verification email"):mode==="forgot"?"Send reset link":"Update password"}</button>
+   {(mode==="forgot"||mode==="resend")&&<button type="button" className="text-button" onClick={()=>switchMode("login")} disabled={busy}>Back to sign in</button>}
   </form>
   <p className="auth-footnote">Your email stays private. <a href="/privacy">Privacy policy</a>. No account is needed to practise MCQs.</p>
  </section>;

@@ -565,3 +565,5 @@ html:has(.quiz-panel[aria-label="Question paper"]),body:has(.quiz-panel[aria-lab
 .partner-account{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 0;color:var(--muted);font-size:12px}
 .partner-account span{overflow-wrap:anywhere;min-width:0}.partner-account strong{color:var(--navy);font-weight:650}.partner-account button{flex:none}
 @media(max-width:480px){.partner-panel{padding:15px 13px}.partner-panel-head h2{font-size:17px}.partner-form{gap:12px 9px}.partner-form .primary{justify-self:stretch}.auth-panel{padding:20px 17px}.auth-head h2{font-size:23px}}
+
+.auth-links{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}.auth-links .text-button{font-size:12px;text-align:left}
