@@ -1,19 +1,25 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
+import {getLearnerId,readSession,saveSession,sessionKey,type QuizSession,type Mode,type Filter,type Format} from "./quiz-session";
 import type {Question} from "./catalog";
 import {EMPTY,readStudy,saveStudy,recordAnswer,toggleBookmark,score,scoreBpsc,shuffle,type Study} from "./study-store";
 
 type Item={q:Question;order:number[]};
 type Attempt={item:Item;selected:number;correct:boolean};
-type Mode="practice"|"exam";
-type Filter="all"|"unattempted"|"mistakes"|"bookmarks";
 const SKIP=-1;
+type Counts={correct:number;wrong:number};
+type Community={counts:Record<string,Counts>;highestScore:number|null;error:boolean};
+const EMPTY_COMMUNITY:Community={counts:{},highestScore:null,error:false};
+const num=(n:number)=>n.toLocaleString("en-IN");
+function CommunityLine({counts,error}:{counts?:Counts;error:boolean}){return <p className="community-line" title="First submitted answers per browser; skipped answers are not counted.">{counts?<><span>Community</span><span className="community-correct"><strong>{num(counts.correct)}</strong> correct</span><span className="community-wrong"><strong>{num(counts.wrong)}</strong> wrong</span></>:error?"Community stats unavailable":"Community stats loading…"}</p>}
+
 
 function outcome(a:Attempt){return a.selected===SKIP?"Skipped":a.correct?"Correct":"Incorrect"}
-function Explain({attempt,bpsc}:{attempt:Attempt;bpsc:boolean}){
+function Explain({attempt,bpsc,community}:{attempt:Attempt;bpsc:boolean;community:Community}){
  const {q}=attempt.item;
  return <section className="explanation">
   <p className={attempt.selected===SKIP?"feedback neutral":attempt.correct?"feedback good":"feedback bad"} role="status">{outcome(attempt)} — correct answer: {q.options[q.answer]}</p>
+  <CommunityLine counts={community.counts[q.id]} error={community.error}/>
   {bpsc?<>{q.explanations.length>0?<><h3>Explanation</h3>{q.explanations.map((text,i)=><p key={i}>{text}</p>)}</>:<p className="reference">The supplied PDF provides the answer key only for this question.</p>}</>:<>
    <h3>Statement-wise explanation</h3><ol>{q.explanations.map((text,i)=><li key={i}>{text}</li>)}</ol>
    <div className="trap"><h3>The trap</h3><p>{q.trap}</p></div><h3>Revision takeaway</h3><p>{q.takeaway}</p>
@@ -21,40 +27,77 @@ function Explain({attempt,bpsc}:{attempt:Attempt;bpsc:boolean}){
   <p className="reference">Source: <a href={q.reference.url} title={q.reference.label} target="_blank" rel="noopener noreferrer">{bpsc?"Original PDF":q.reference.label} ↗</a></p>
  </section>
 }
-export default function QuizEngine({questions,title,initialFilter="all",variant="upsc"}:{questions:Question[];title:string;initialFilter?:Filter;variant?:"upsc"|"bpsc"}){
+export default function QuizEngine({questions,title,bankId,initialFilter="all",variant="upsc"}:{questions:Question[];title:string;bankId:string;initialFilter?:Filter;variant?:"upsc"|"bpsc"}){
  const bpsc=variant==="bpsc";
- const [study,setStudy]=useState<Study>(EMPTY),[ready,setReady]=useState(false),[storageOK,setStorageOK]=useState(true);
- const [mode,setMode]=useState<Mode>("practice"),[negative,setNegative]=useState(true),[filter,setFilter]=useState<Filter>(initialFilter),[topic,setTopic]=useState("all"),[limit,setLimit]=useState("25");
- const [items,setItems]=useState<Item[]>([]),[attempts,setAttempts]=useState<Attempt[]>([]),[index,setIndex]=useState(0),[selected,setSelected]=useState<number|null>(null),[phase,setPhase]=useState<"setup"|"running"|"done">("setup");
- const titleRef=useRef<HTMLHeadingElement>(null);
- useEffect(()=>{setStudy(readStudy());setReady(true);const update=()=>setStudy(readStudy());window.addEventListener("storage",update);return()=>window.removeEventListener("storage",update)},[]);
+ const [study,setStudy]=useState<Study>(EMPTY),[ready,setReady]=useState(false),[studyOK,setStudyOK]=useState(true),[sessionOK,setSessionOK]=useState(true);
+ const [setupMode,setMode]=useState<Mode>("practice"),[setupNegative,setNegative]=useState(true),[setupFilter,setFilter]=useState<Filter>(initialFilter),[setupTopic,setTopic]=useState("all"),[setupLimit,setLimit]=useState("25");
+ const [session,setSession]=useState<QuizSession|null>(null),[community,setCommunity]=useState<Community>(EMPTY_COMMUNITY);
+ const sessionRef=useRef<QuizSession|null>(null),titleRef=useRef<HTMLHeadingElement>(null);
+ const key=sessionKey(bankId,initialFilter);
+ const questionMap=useMemo(()=>new Map(questions.map(q=>[q.id,q])),[questions]);
+ const mode=session?.mode??setupMode,negative=session?.negative??setupNegative,filter=session?.filter??setupFilter,topic=session?.topic??setupTopic,limit=session?.limit??setupLimit;
+ const phase=session?.phase??"setup",index=session?.index??0,selected=session?.selected??null;
+ const items:Item[]=session?.items.map(item=>({q:questionMap.get(item.id)!,order:item.order}))??[];
+ const attempts:Attempt[]=session?.answers.map((answer,i)=>({item:items[i],selected:answer,correct:answer!==SKIP&&answer===items[i].q.answer}))??[];
+ useEffect(()=>{
+  setStudy(readStudy());const restored=readSession(key,questions,bpsc);sessionRef.current=restored;setSession(restored);
+  if(restored){setMode(restored.mode);setNegative(restored.negative);setFilter(restored.filter);setTopic(restored.topic);setLimit(restored.limit)}
+  setCommunity(EMPTY_COMMUNITY);setReady(true);
+  const update=()=>setStudy(readStudy());window.addEventListener("storage",update);return()=>window.removeEventListener("storage",update);
+ },[key,questions,bpsc]);
  useEffect(()=>{if(phase!=="setup")titleRef.current?.focus()},[phase,index]);
+ useEffect(()=>{
+  if(phase!=="running")return;
+  const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue=""};
+  window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn);
+ },[phase]);
+ useEffect(()=>{
+  if(!session)return;
+  const done=session.phase==="done";
+  if(!done&&(session.mode!=="practice"||session.answers.length!==session.index+1))return;
+  const answers=done?session.answers.map((selected,i)=>({questionId:session.items[i].id,selected})):[{questionId:session.items[session.index].id,selected:session.answers[session.index]}];
+  let cancelled=false;
+  async function fetchStats(){
+   try{
+    const response=await fetch("/api/quiz-stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bankId,learnerId:session!.learnerId,action:done?"finish":"answer",mode:session!.mode,negative:session!.negative,topic:session!.topic,format:session!.format,answers}),cache:"no-store",credentials:"same-origin"});
+    if(!response.ok)throw Error("Community stats unavailable");
+    const data=await response.json();
+    if(!data.counts||typeof data.counts!=="object")throw Error("Community stats unavailable");
+    if(!cancelled)setCommunity(previous=>({counts:{...previous.counts,...data.counts},highestScore:done&&typeof data.highestScore==="number"?data.highestScore:previous.highestScore,error:false}));
+   }catch{if(!cancelled)setCommunity(previous=>({...previous,error:true}))}
+  }
+  void fetchStats();return()=>{cancelled=true};
+ },[session,bankId]);
  const topics=[...new Set(questions.map(q=>q.topic))];
  const candidates=questions.filter(q=>(topic==="all"||q.topic===topic)&&(filter==="all"||(filter==="unattempted"?!study.results[q.id]:filter==="mistakes"?study.results[q.id]?.lastCorrect===false:study.bookmarks.includes(q.id))));
  const attempted=questions.filter(q=>study.results[q.id]).length,mistakes=questions.filter(q=>study.results[q.id]?.lastCorrect===false).length,bookmarks=questions.filter(q=>study.bookmarks.includes(q.id)).length;
  const count=bpsc&&limit!=="all"?Math.min(Number(limit),candidates.length):candidates.length;
- function persist(next:Study){setStudy(next);setStorageOK(saveStudy(next))}
- function start(pool:Question[],respectLimit=true){
+ function persist(next:Study){setStudy(next);setStudyOK(saveStudy(next))}
+ function commit(next:QuizSession|null){sessionRef.current=next;setSessionOK(saveSession(key,next));setSession(next)}
+ function start(pool:Question[],respectLimit=true,retry?:Format){
   if(!pool.length)return;
   const picked=shuffle(pool).slice(0,bpsc&&respectLimit&&limit!=="all"?Number(limit):pool.length);
-  setItems(picked.map(q=>({q,order:bpsc?[...q.options.map((_,i)=>i),SKIP]:shuffle(q.options.map((_,i)=>i))})));
-  setAttempts([]);setIndex(0);setSelected(null);setPhase("running")
+  const next:QuizSession={version:1,id:crypto.randomUUID(),learnerId:sessionRef.current?.learnerId??getLearnerId(),mode:retry?"practice":mode,negative,filter,format:retry??filter,topic,limit,items:picked.map(q=>({id:q.id,order:bpsc?[...q.options.map((_,i)=>i),SKIP]:shuffle(q.options.map((_,i)=>i))})),answers:[],index:0,selected:null,phase:"running"};
+  setCommunity(EMPTY_COMMUNITY);if(retry)setMode("practice");commit(next);
  }
- function reset(){setPhase("setup");setItems([]);setAttempts([]);setIndex(0);setSelected(null)}
+ function reset(){setCommunity(EMPTY_COMMUNITY);commit(null)}
+ function choose(original:number){const current=sessionRef.current;if(current?.phase==="running"&&current.answers.length===current.index&&current.items[current.index].order.includes(original))commit({...current,selected:original})}
+ function finishOrAdvance(current:QuizSession){
+  if(current.index+1>=current.items.length){
+   if(current.mode==="exam")persist(current.answers.reduce((data,a,i)=>a===SKIP?data:recordAnswer(data,current.items[i].id,a===questionMap.get(current.items[i].id)?.answer),studyOK?readStudy():study));
+   commit({...current,phase:"done"});
+  }else commit({...current,index:current.index+1,selected:null});
+ }
  function submit(){
-  if(selected===null||attempts.length!==index||!items[index])return;
-  const item=items[index],attempt={item,selected,correct:selected!==SKIP&&selected===item.q.answer},next=[...attempts,attempt];
-  setAttempts(next);
-  if(mode==="practice"&&selected!==SKIP)persist(recordAnswer(study,item.q.id,attempt.correct));
-  if(mode==="exam")advance(next)
+  const current=sessionRef.current;
+  if(!current||current.phase!=="running"||current.selected===null||current.answers.length!==current.index)return;
+  const q=questionMap.get(current.items[current.index].id);if(!q)return;
+  const next={...current,answers:[...current.answers,current.selected]};
+  if(current.mode==="practice"){if(current.selected!==SKIP)persist(recordAnswer(studyOK?readStudy():study,q.id,current.selected===q.answer));commit(next)}
+  else finishOrAdvance(next);
  }
- function advance(current:Attempt[]){
-  if(index+1>=items.length){
-   if(mode==="exam")persist(current.reduce((data,a)=>a.selected===SKIP?data:recordAnswer(data,a.item.q.id,a.correct),study));
-   setPhase("done")
-  }else{setIndex(i=>i+1);setSelected(null)}
- }
- const warning=!storageOK?<p className="notice" role="alert">Local storage is unavailable. Progress is kept for this session only.</p>:null;
+ function advance(){const current=sessionRef.current;if(current?.phase==="running"&&current.answers.length===current.index+1)finishOrAdvance(current)}
+ const warning=!studyOK||!sessionOK?<p className="notice" role="alert">Browser storage is unavailable. Your progress may be lost if you leave or refresh.</p>:null;
  if(phase==="setup")return <section className="quiz-panel" aria-label={title+" practice settings"}>
   {warning}<div className="panel-head"><h2>Practice test</h2><span>{questions.length} questions</span></div>
   <div className="progress-line"><span>{attempted} attempted</span><progress value={attempted} max={questions.length}/><span>{mistakes} mistakes · {bookmarks} saved</span></div>
@@ -73,9 +116,10 @@ export default function QuizEngine({questions,title,initialFilter="all",variant=
   return <section className="quiz-panel">{warning}
    <div className="panel-head"><h2 tabIndex={-1} ref={titleRef}>Test complete</h2><span>{mode==="exam"?"Exam":"Practice"}</span></div>
    <div className="score-grid"><div><strong>{result.correct}/{attempts.length}</strong><span>Correct answers</span></div><div><strong>{result.accuracy}%</strong><span>Accuracy</span></div><div><strong>{Number(result.marks.toFixed(2))}/{attempts.length*(bpsc?1:2)}</strong><span>Marks</span></div></div>
+   <div className="community-best"><span>Highest score · same test format</span><strong>{community.highestScore===null?(community.error?"Unavailable":"—"):Number(community.highestScore.toFixed(2))+" / "+(attempts.length*(bpsc?1:2))}</strong></div>
    <p>{result.wrong} incorrect{bpsc?" · "+skips.length+" skipped":""} · {mode==="exam"&&negative?"Negative marking applied":"No negative marking"}</p>
-   <div className="button-row">{incorrect.length>0&&<button className="primary" onClick={()=>{setMode("practice");start(incorrect,false)}}>Retry incorrect ({incorrect.length})</button>}{bpsc&&skips.length>0&&<button className="secondary" onClick={()=>{setMode("practice");start(skips,false)}}>Retry skipped ({skips.length})</button>}<button className="secondary" onClick={reset}>Choose another test</button></div>
-   <h3>Review answers</h3><div className="review-list">{attempts.map((a,i)=><details key={a.item.q.id}><summary>{i+1}. {a.item.q.topic} — {outcome(a)}</summary><p className={bpsc?"bpsc-question":undefined}>{a.item.q.question}</p>{a.item.q.statements.length>0&&<ol>{a.item.q.statements.map((st,j)=><li key={j}>{st}</li>)}</ol>}<p><strong>Your answer:</strong> {a.selected===SKIP?"Skipped":a.item.q.options[a.selected]}</p><Explain attempt={a} bpsc={bpsc}/></details>)}</div>
+   <div className="button-row">{incorrect.length>0&&<button className="primary" onClick={()=>start(incorrect,false,"retry-incorrect")}>Retry incorrect ({incorrect.length})</button>}{bpsc&&skips.length>0&&<button className="secondary" onClick={()=>start(skips,false,"retry-skipped")}>Retry skipped ({skips.length})</button>}<button className="secondary" onClick={reset}>Choose another test</button></div>
+   <h3>Review answers</h3><div className="review-list">{attempts.map((a,i)=><details key={a.item.q.id}><summary>{i+1}. {a.item.q.topic} — {outcome(a)}</summary><p className={bpsc?"bpsc-question":undefined}>{a.item.q.question}</p>{a.item.q.statements.length>0&&<ol>{a.item.q.statements.map((st,j)=><li key={j}>{st}</li>)}</ol>}<p><strong>Your answer:</strong> {a.selected===SKIP?"Skipped":a.item.q.options[a.selected]}</p><Explain attempt={a} bpsc={bpsc} community={community}/></details>)}</div>
   </section>
  }
  const item=items[index],q=item.q,current=attempts[index],submitted=!!current;
@@ -85,8 +129,8 @@ export default function QuizEngine({questions,title,initialFilter="all",variant=
   <p className="eyebrow topic">{q.topic}{q.difficulty?" · "+q.difficulty:""}</p>
   <h2 className={"question-title"+(bpsc?" bpsc-question":"")} tabIndex={-1} ref={titleRef}>{q.question}</h2>
   {q.statements.length>0&&<ol className="statements">{q.statements.map((s,i)=><li key={i}>{s}</li>)}</ol>}
-  <fieldset className="options"><legend className="sr-only">Select one answer</legend>{item.order.map((original,display)=><label key={original} className={"option "+(selected===original?"selected ":"")+(submitted&&mode==="practice"?(original===q.answer?"correct-option":selected===original&&original!==SKIP?"wrong-option":""):"")}><input type="radio" name="answer" value={original} checked={selected===original} onChange={()=>setSelected(original)} disabled={submitted}/><span className="letter">{String.fromCharCode(65+display)}.</span><span>{original===SKIP?"Skip / Do not attempt":q.options[original]}</span>{submitted&&mode==="practice"&&original===q.answer&&<strong className="option-indicator">Correct</strong>}</label>)}</fieldset>
-  {!submitted?<button className="primary" onClick={submit} disabled={selected===null}>{mode==="exam"&&index===items.length-1?"Finish test":"Submit answer"} →</button>:<><Explain attempt={current} bpsc={bpsc}/><button className="primary" onClick={()=>advance(attempts)}>{index+1===items.length?"See results":"Next question"} →</button></>}
-  <div className="quiz-bottom"><button className="text-button neutral" onClick={()=>{if(window.confirm("Leave this test? Submitted practice answers are retained; unfinished exam answers are not."))reset()}}>Exit test</button></div>
+  <fieldset className="options"><legend className="sr-only">Select one answer</legend>{item.order.map((original,display)=><label key={original} className={"option "+(selected===original?"selected ":"")+(submitted&&mode==="practice"?(original===q.answer?"correct-option":selected===original&&original!==SKIP?"wrong-option":""):"")}><input type="radio" name="answer" value={original} checked={selected===original} onChange={()=>choose(original)} disabled={submitted}/><span className="letter">{String.fromCharCode(65+display)}.</span><span>{original===SKIP?"Skip / Do not attempt":q.options[original]}</span>{submitted&&mode==="practice"&&original===q.answer&&<strong className="option-indicator">Correct</strong>}</label>)}</fieldset>
+  {!submitted?<button className="primary" onClick={submit} disabled={selected===null}>{mode==="exam"&&index===items.length-1?"Finish test":"Submit answer"} →</button>:<><Explain attempt={current} bpsc={bpsc} community={community}/><button className="primary" onClick={advance}>{index+1===items.length?"See results":"Next question"} →</button></>}
+  <div className="quiz-bottom"><button className="text-button neutral" onClick={()=>{if(window.confirm("Exit and discard this saved test? Submitted practice answers remain in your progress; unfinished exam answers are discarded."))reset()}}>Exit test</button>{sessionOK&&<span className="saved-session">Progress auto-saved</span>}</div>
  </section>
 }

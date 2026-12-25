@@ -14,6 +14,6 @@ export default function BpscQuizPage({bank,sectionId}:{bank:string;sectionId:Bps
  return <div className="content">
   <nav className="breadcrumbs" aria-label="Breadcrumb">{[...quiz.section.parent,sectionId].map((key,i)=><span key={key}>{i>0?" / ":""}<Link href={bpscPaths[key]}>{bpscSections[key].label}</Link></span>)} / <span aria-current="page">Quiz</span></nav>
   <h1 className="page-title">{quiz.pdf.title}</h1><p className="lede">+1 correct · −⅓ wrong (optional in exam mode) · 0 skipped.</p>
-  <QuizEngine questions={quiz.questions} title={quiz.pdf.title} variant="bpsc"/>
+  <QuizEngine key={quiz.id} bankId={"bpsc:"+quiz.id} questions={quiz.questions} title={quiz.pdf.title} variant="bpsc"/>
  </div>;
 }

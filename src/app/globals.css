@@ -487,3 +487,15 @@ body:has(.quiz-panel[aria-label="Question paper"]) .site-visits{display:none}
 .featured-notes .telegram-cta:focus-visible{outline-color:var(--accent)}
 .notes-release{font-size:12px;font-weight:550;color:var(--muted);white-space:nowrap}
 @media(max-width:670px){.notes-actions{gap:9px 12px}.notes-release{font-size:11px}}
+
+
+/* Quiet community feedback after submission and refresh recovery. */
+.community-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px 13px;font-size:12px;color:var(--muted);margin:7px 0 15px;font-variant-numeric:tabular-nums}
+.community-line strong{font-weight:700}
+.community-correct{color:#31643a}
+.community-wrong{color:#B72C42}
+.community-best{border:1px solid var(--rule);background:#E9EFF4;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.community-best strong{font-size:17px;letter-spacing:-.025em;color:var(--navy);white-space:nowrap}
+.quiz-bottom:has(.saved-session){justify-content:space-between}
+.quiz-bottom .saved-session{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+@media(max-width:420px){.community-line{gap:5px 10px;font-size:11px}.community-best{padding:10px}.community-best strong{font-size:15px}}
