@@ -16,7 +16,7 @@ export default function BpscSection({id}:{id:BpscSectionId}) {
    {section.resources.map(pdf=><article className="bpsc-resource" aria-labelledby={pdf.id+"-title"} key={pdf.id}>
       <div><p className="eyebrow">72ND BPSC PRELIMS · MCQ BANK</p><h2 id={pdf.id+"-title"}>{pdf.title}</h2><p className="bpsc-meta">{pdf.questions} MCQs · {pdf.pages} pages · PDF</p>{pdf.description&&<p className="bpsc-meta">{pdf.description}</p>}</div>
       <div className="bpsc-resource-actions"><a className="primary" href={pdf.url} target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a className="secondary" href={pdf.url} download>Download PDF ↓</a></div>
-      <p className="bpsc-source">Answers follow the source compilation identified in the PDF. Reported 2026 current affairs claims have not been independently verified.</p>
+      <p className="bpsc-source">{pdf.sourceNote??"Answers follow the source compilation identified in the PDF. Reported 2026 current affairs claims have not been independently verified."}</p>
     </article>)}
  </div>;
 }
