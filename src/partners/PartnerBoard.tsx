@@ -1,13 +1,17 @@
 "use client";
 import {useCallback,useEffect,useRef,useState} from "react";
+import type {SupabaseClient} from "@supabase/supabase-js";
+import {cleanPlan,PLAN_FIELDS,type Scope} from "./profile";
 import {EXAMS,FOCUS,SLOTS,CHECKINS,GOALS,EMPTY_BOARD,rankCandidates,matchReasons,type Board,type Profile,type Exam,type Focus,type Slot,type Goal,type Checkin} from "./options";
 
 function ProfileCard({profile,me,children}:{profile:Profile;me?:Profile;children?:React.ReactNode}){return <article className="partner-card"><div className="partner-card-copy"><strong>{profile.alias}</strong><p>{EXAMS[profile.exam]} · {FOCUS[profile.focus]}</p><p className="partner-meta">{SLOTS[profile.slot]} · {profile.goal} MCQs/day</p>{me&&<div className="partner-reasons">{matchReasons(me,profile).map(reason=><span key={reason}>{reason}</span>)}</div>}</div>{children}</article>}
 const statusLabel=(status:Checkin|null)=>status?CHECKINS[status]:"No check-in yet";
-export default function PartnerBoard({initialExam,getAccessToken,onExpired}:{initialExam:Exam;getAccessToken:()=>Promise<string>;onExpired:()=>Promise<void>}){
+export default function PartnerBoard({initialExam,getAccessToken,onExpired,client,userId,scope}:{initialExam:Exam;getAccessToken:()=>Promise<string>;onExpired:()=>Promise<void>;client:SupabaseClient;userId:string;scope:Scope}){
  const [board,setBoard]=useState<Board>(EMPTY_BOARD),[loaded,setLoaded]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[editing,setEditing]=useState(false);
  const [exam,setExam]=useState<Exam>(initialExam),[focus,setFocus]=useState<Focus>("current-affairs"),[slot,setSlot]=useState<Slot>("flexible"),[goal,setGoal]=useState<Goal>(25),[adult,setAdult]=useState(false);
  const busyRef=useRef(false),quietRef=useRef(false),sequence=useRef(0);
+ const [preferencesReady,setPreferencesReady]=useState(false);
+ useEffect(()=>{let active=true;void (async()=>{try{const {data}=await client.from("oneshotgs_account_profiles").select(PLAN_FIELDS).eq("scope",scope).eq("user_id",userId).maybeSingle();const plan=cleanPlan(data);if(active&&plan){setFocus(plan.focus);setSlot(plan.slot);setGoal(plan.goal)}}catch{}finally{if(active)setPreferencesReady(true)}})();return()=>{active=false}},[client,scope,userId]);
  const run=useCallback(async(action:string,payload:Record<string,unknown>={},quiet=false)=>{
   if(busyRef.current||(quiet&&quietRef.current))return false;const n=++sequence.current;if(quiet)quietRef.current=true;else{busyRef.current=true;setBusy(true);setError("")}
   try{
@@ -28,7 +32,7 @@ export default function PartnerBoard({initialExam,getAccessToken,onExpired}:{ini
  const pair=board.pair;
  const matches=board.me?rankCandidates(board.me,board.candidates):[];
  const state=pair?.status==="accepted"?"Connected":pair?.status==="pending"?"Request pending":"Available";
- if(!loaded)return <section className="partner-panel quiz-loading" role="status">Loading study partners…</section>;
+ if(!loaded||!preferencesReady)return <section className="partner-panel quiz-loading" role="status">Loading study partners…</section>;
  if(!board.me||editing)return <section className="partner-panel">
   <div className="partner-panel-head"><div><h2>{editing?"Study preferences":"Your study plan"}</h2><p>Match with aspirants on the same exam, with similar goals and timings.</p></div>{editing&&<button className="text-button" onClick={()=>setEditing(false)}>Cancel</button>}</div>
   {error&&<p className="notice" role="alert">{error}</p>}

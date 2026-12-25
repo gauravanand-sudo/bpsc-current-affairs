@@ -2,6 +2,9 @@
 import {createClient,type SupabaseClient,type Session} from "@supabase/supabase-js";
 import {useCallback,useEffect,useState} from "react";
 import PartnerBoard from "./PartnerBoard";
+import AccountProfile from "./AccountProfile";
+import Link from "next/link";
+import type {Scope} from "./profile";
 import type {Exam} from "./options";
 
 let browserClient:SupabaseClient|undefined;
@@ -23,7 +26,8 @@ const safeMessage=(mode:Mode,error:{message:string;code?:string})=>{
  if(mode==="register"&&error.code==="user_already_exists")return "If this email already has an account, sign in or reset your password.";
  return error.message.includes("Email address")?"Please check your email address and try again.":mode==="login"?"Unable to sign in. Check your email and password, then try again.":"Unable to complete this request. Please try again later.";
 };
-export default function PartnerAuth({initialExam}:{initialExam:Exam}){
+export default function PartnerAuth({initialExam,view="partner",scope="preview"}:{initialExam:Exam;view?:"partner"|"profile";scope?:Scope}){
+ const destination=view==="profile"?"/profile":"/partner";
  const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<Mode>("google"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [resendUntil,setResendUntil]=useState(0),[clock,setClock]=useState(0);
  const remaining=Math.max(0,Math.ceil((resendUntil-clock)/1000));
@@ -58,8 +62,8 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
  async function googleSignIn(){
   if(!client||busy)return;setBusy(true);setError("");setNotice("");
   try{
-   const redirectTo=new URL("/partner?exam="+initialExam,window.location.origin).toString();
-   try{sessionStorage.setItem("oneshotgs-oauth-pending",JSON.stringify({exam:initialExam,at:Date.now()}))}catch{}
+   const redirectTo=new URL(destination+"?exam="+initialExam,window.location.origin).toString();
+   try{sessionStorage.setItem("oneshotgs-oauth-pending",JSON.stringify({exam:initialExam,destination,at:Date.now()}))}catch{}
    const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo,queryParams:{prompt:"select_account"}}});
    if(error){setError("Google sign-in is temporarily unavailable. Please try again.");setBusy(false);try{sessionStorage.removeItem("oneshotgs-oauth-pending")}catch{}}
   }catch{setError("Unable to connect to Google. Please try again.");setBusy(false)}
@@ -68,7 +72,7 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
   e.preventDefault();if(!client||busy||mode==="google"||(mode==="resend"&&remaining>0))return;
   setBusy(true);setError("");setNotice("");
   try{
-   const redirectTo=new URL("/partner?exam="+initialExam,window.location.origin).toString();
+   const redirectTo=new URL(destination+"?exam="+initialExam,window.location.origin).toString();
    if(mode==="register"){
     const {data,error}=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:redirectTo}});
     if(error)setError(safeMessage(mode,error));
@@ -93,12 +97,12 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
  async function signOut(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;setSession(null);switchMode("google")}catch{setError("Unable to sign out. Try again.")}finally{setBusy(false)}}
  if(!ready)return <section className="partner-panel quiz-loading" role="status">Loading your account…</section>;
  if(session&&mode!=="reset")return <div className="partner-stack">
-  <div className="partner-account"><span>Signed in to <strong>OneShotGS</strong></span><button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div>
+  <div className="partner-account"><span>Signed in to <strong>OneShotGS</strong></span><div className="profile-nav-actions">{view==="partner"&&<Link href={"/profile?exam="+initialExam}>My profile</Link>}<button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div></div>
   {error&&<p className="notice" role="alert">{error}</p>}
-  <PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired}/>
+  {client&&(view==="profile"?<AccountProfile key={session.user.id} client={client} user={session.user} scope={scope} initialExam={initialExam}/>:<PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired} client={client} userId={session.user.id} scope={scope}/>)}
  </div>;
  if(mode==="google")return <section className="partner-panel auth-panel auth-google-panel">
-  <div className="auth-head"><h2>Welcome to OneShotGS</h2><p>Sign in to find a study partner. Your profile stays connected to your account wherever you study.</p></div>
+  <div className="auth-head"><h2>Welcome to OneShotGS</h2><p>{view==="profile"?"Sign in to set your study plan and manage your account.":"Sign in to find a study partner. Your profile stays connected to your account wherever you study."}</p></div>
   {error&&<p className="notice" role="alert">{error}</p>}
   <button type="button" className="primary auth-google" disabled={busy||!client} onClick={()=>void googleSignIn()}>{busy?"Connecting to Google…":"Continue with Google →"}</button>
   <button type="button" className="text-button auth-email-link" disabled={busy} onClick={()=>switchMode("login")}>Already use an email and password? Sign in</button>
@@ -106,7 +110,7 @@ export default function PartnerAuth({initialExam}:{initialExam:Exam}){
  </section>;
  const title=mode==="register"?"Create your account":mode==="resend"?"Verify your email":mode==="forgot"?"Reset your password":mode==="reset"?"Choose a new password":"Welcome back";
  return <section className="partner-panel auth-panel">
-  <div className="auth-head"><h2>{title}</h2><p>{mode==="register"?"One account. Your study partnership, wherever you sign in.":mode==="resend"?"Request a new confirmation link for your existing account.":mode==="forgot"?"We'll send a reset link to your email.":mode==="reset"?"Choose a strong password for your account.":"Sign in to find a study partner and keep your profile across devices."}</p></div>
+  <div className="auth-head"><h2>{title}</h2><p>{mode==="register"?"One account. Your study partnership, wherever you sign in.":mode==="resend"?"Request a new confirmation link for your existing account.":mode==="forgot"?"We'll send a reset link to your email.":mode==="reset"?"Choose a strong password for your account.":"Sign in to access your OneShotGS account."}</p></div>
   {(mode==="login"||mode==="register")&&<button type="button" className="text-button auth-back-google" onClick={()=>switchMode("google")} disabled={busy}>← Back to Google sign-in</button>}
   {error&&<p className="notice" role="alert">{error}</p>}
   {notice&&<p className="auth-notice" role="status">{notice}</p>}
