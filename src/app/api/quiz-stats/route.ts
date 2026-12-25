@@ -43,7 +43,7 @@ export async function POST(request:Request){
  let units=0;const responses:{question_id:string;seen_key:string|null;correct:boolean|null}[]=[];
  for(const a of answers as Answer[]){
   if(!a||typeof a.questionId!=="string"||!Number.isInteger(a.selected)||ids.has(a.questionId))return json({error:"Invalid answer"},400);
-  const q=map.get(a.questionId);if(!q||(a.selected===-1?!found.bpsc:a.selected<0||a.selected>=q.options.length))return json({error:"Invalid answer"},400);
+  const q=map.get(a.questionId);if(!q||(a.selected!==-1&&(a.selected<0||a.selected>=q.options.length)))return json({error:"Invalid answer"},400);
   ids.add(a.questionId);
   const skipped=a.selected===-1,correct=!skipped&&a.selected===q.answer;
   if(!skipped)units+=correct?(found.bpsc?3:6):(mode==="exam"&&negative?(found.bpsc?-1:-2):0);
@@ -56,3 +56,4 @@ export async function POST(request:Request){
  return json({counts:data.counts,highestScore:action==="finish"&&Number.isFinite(data.highestUnits)?Number(data.highestUnits)/3:null});
  }catch{return json({error:"Community stats unavailable"},503)}
 }
+
