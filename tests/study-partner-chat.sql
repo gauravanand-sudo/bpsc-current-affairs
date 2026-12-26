@@ -1,0 +1,50 @@
+-- Transactional fixtures only. No production profiles, matches or messages.
+begin;
+update oneshotgs_quiz_private.config set value=encode(sha256(convert_to('chat-regression-test-only','UTF8')),'hex') where key='server_secret_sha256';
+do $$
+declare
+ s text:='chat-regression-test-only'; sc text:='preview-account';
+ p jsonb:='{"adult":true,"exam":"bpsc","focus":"current-affairs","slot":"flexible","goal":25}';
+ owners text[]:=array(select encode(sha256(convert_to(gen_random_uuid()::text,'UTF8')),'hex') from generate_series(1,4));
+ ids text[]:=array[]::text[]; a jsonb; b jsonb; pid text; cid text; mid text; peer_mid text; i int;
+begin
+ for i in 1..4 loop a:=public.oneshotgs_study_partner_board(sc,s,owners[i],'join',p);ids:=array_append(ids,a->'me'->>'id');end loop;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'list','{}');if a->>'room' is not null then raise exception 'Unmatched user received room';end if;
+ a:=public.oneshotgs_study_partner_board(sc,s,owners[1],'request',jsonb_build_object('target',ids[2]));pid:=a->'pair'->>'id';
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'list','{}');if a->>'room' is not null then raise exception 'Pending access';end if;
+ b:=public.oneshotgs_study_partner_board(sc,s,owners[2],'accept',jsonb_build_object('pairId',pid));
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'list','{}');
+ if a->'room'->>'id' is distinct from pid or a->'room'->'peer'->>'id' is distinct from ids[2] then raise exception 'Room not created for accepted pair';end if;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[3],'send',jsonb_build_object('roomId',pid,'body','Intrusion','clientId',gen_random_uuid()));
+ if a->>'room' is not null then raise exception 'Unauthorized send';end if;
+ cid:=gen_random_uuid()::text;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'send',jsonb_build_object('roomId',pid,'body','Review polity at 6?','clientId',cid));mid:=a->'messages'->0->>'id';
+ if mid is null or a->'messages'->0->>'from' is distinct from 'me' then raise exception 'Send failed';end if;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'send',jsonb_build_object('roomId',pid,'body','Retry message','clientId',cid));
+ if jsonb_array_length(a->'messages')<>1 or a->'messages'->0->>'body' is distinct from 'Review polity at 6?' then raise exception 'Duplicate retry';end if;
+ b:=public.oneshotgs_study_partner_chat(sc,s,owners[2],'list','{}');
+ if b->'messages'->0->>'from' is distinct from 'peer' or b->'messages'->0->>'body' is distinct from 'Review polity at 6?' then raise exception 'Peer cannot read message';end if;
+ b:=public.oneshotgs_study_partner_chat(sc,s,owners[2],'send',jsonb_build_object('roomId',pid,'body','Yes, let us revise.','clientId',gen_random_uuid()));peer_mid:=b->'messages'->1->>'id';
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'list','{}');if a->'messages'->1->>'id' is distinct from peer_mid or a->'messages'->1->>'from' is distinct from 'peer' then raise exception 'Reply not visible';end if;
+ if position('owner_key' in a::text)>0 or position('sender' in a::text)>0 then raise exception 'Private fields leaked';end if;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'send',jsonb_build_object('roomId',pid,'body',repeat('x',501),'clientId',gen_random_uuid()));if a->>'error' is null then raise exception 'Oversize message allowed';end if;
+ for i in 1..11 loop a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'send',jsonb_build_object('roomId',pid,'body','Rate test '||i,'clientId',gen_random_uuid()));if a->>'error' is not null then raise exception 'Early rate limit';end if;end loop;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'send',jsonb_build_object('roomId',pid,'body','Over limit','clientId',gen_random_uuid()));if a->>'error' is null then raise exception 'Rate limit bypass';end if;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'older',jsonb_build_object('roomId',pid,'before',peer_mid));if jsonb_array_length(a->'messages')<>1 then raise exception 'Pagination incorrect';end if;
+ a:=public.oneshotgs_study_partner_chat('production-account',s,owners[1],'list','{}');if a->>'room' is not null then raise exception 'Cross-environment access';end if;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'report',jsonb_build_object('roomId',pid,'reason','spam','messageId',mid));if a->>'error' is null then raise exception 'Own message reported as peer';end if;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'report',jsonb_build_object('roomId',pid,'reason','spam','messageId',peer_mid));
+ if a->>'reported' is distinct from 'true' or a->>'room' is not null or exists(select 1 from oneshotgs_partner_private.chat_messages where scope=sc and pair_id=pid::uuid) then raise exception 'Report did not close room';end if;
+ if not exists(select 1 from oneshotgs_partner_private.chat_reports where scope=sc and pair_id=pid::uuid and evidence='Yes, let us revise.') then raise exception 'Report evidence missing';end if;
+ a:=public.oneshotgs_study_partner_board(sc,s,owners[1],'request',jsonb_build_object('target',ids[2]));if a->>'error' is null then raise exception 'Reported partner rematched';end if;
+ a:=public.oneshotgs_study_partner_board(sc,s,owners[1],'request',jsonb_build_object('target',ids[3]));pid:=a->'pair'->>'id';
+ b:=public.oneshotgs_study_partner_board(sc,s,owners[3],'accept',jsonb_build_object('pairId',pid));
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[1],'send',jsonb_build_object('roomId',pid,'body','Expiry fixture','clientId',gen_random_uuid()));
+ update oneshotgs_partner_private.pairs set expires_at=now()-interval '1 minute' where scope=sc and id=pid::uuid;
+ a:=public.oneshotgs_study_partner_chat(sc,s,owners[3],'list','{}');if a->>'room' is not null then raise exception 'Expired room still accessible';end if;
+ a:=public.oneshotgs_study_partner_board(sc,s,owners[1],'list','{}');if exists(select 1 from oneshotgs_partner_private.chat_messages where scope=sc and pair_id=pid::uuid) then raise exception 'Expiry cascade failed';end if;
+ if has_table_privilege('anon','oneshotgs_partner_private.chat_messages','SELECT') or has_table_privilege('authenticated','oneshotgs_partner_private.chat_messages','SELECT') or has_table_privilege('anon','oneshotgs_partner_private.chat_reports','SELECT') or has_table_privilege('authenticated','oneshotgs_partner_private.chat_reports','SELECT') then raise exception 'Raw private access';end if;
+ begin perform public.oneshotgs_study_partner_chat(sc,'wrong',owners[1],'list','{}');raise exception 'Invalid secret accepted';exception when others then if sqlerrm<>'Unauthorized' then raise;end if;end;
+end $$;
+rollback;
+select 'PASS: mutual acceptance, two-way messages, retry dedupe, authorization, rate limit, pagination, report/block, expiry cleanup and isolation' as result;

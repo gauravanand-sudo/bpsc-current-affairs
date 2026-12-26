@@ -1,8 +1,10 @@
 "use client";
 import {createClient,type SupabaseClient,type Session} from "@supabase/supabase-js";
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useState,useRef} from "react";
 import PartnerBoard from "./PartnerBoard";
 import AccountProfile from "./AccountProfile";
+import PartnerChat from "./PartnerChat";
+import {AUTH_ORIGIN,OAUTH_PENDING,type AuthPath} from "./auth-flow";
 import Link from "next/link";
 import type {Scope} from "./profile";
 import type {Exam} from "./options";
@@ -26,8 +28,9 @@ const safeMessage=(mode:Mode,error:{message:string;code?:string})=>{
  if(mode==="register"&&error.code==="user_already_exists")return "If this email already has an account, sign in or reset your password.";
  return error.message.includes("Email address")?"Please check your email address and try again.":mode==="login"?"Unable to sign in. Check your email and password, then try again.":"Unable to complete this request. Please try again later.";
 };
-export default function PartnerAuth({initialExam,view="partner",scope="preview"}:{initialExam:Exam;view?:"partner"|"profile";scope?:Scope}){
- const destination=view==="profile"?"/profile":"/partner";
+export default function PartnerAuth({initialExam,view="partner",scope="preview"}:{initialExam:Exam;view?:"partner"|"profile"|"chat";scope?:Scope}){
+ const destination:AuthPath=view==="profile"?"/profile":view==="chat"?"/partner/chat":"/partner";
+ const sessionRef=useRef<Session|null>(null);
  const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState<Mode>("google"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [resendUntil,setResendUntil]=useState(0),[clock,setClock]=useState(0);
  const remaining=Math.max(0,Math.ceil((resendUntil-clock)/1000));
@@ -45,27 +48,29 @@ export default function PartnerAuth({initialExam,view="partner",scope="preview"}
    }
    const {data:{subscription}}=c.auth.onAuthStateChange((event,next)=>{
     if(event==="PASSWORD_RECOVERY"){setMode("reset");setPassword("");setNotice("");setError("")}
-    if(next){try{sessionStorage.removeItem("oneshotgs-oauth-pending")}catch{}}
-    setSession(next);setReady(true);
+    if(next){try{sessionStorage.removeItem(OAUTH_PENDING);localStorage.removeItem(OAUTH_PENDING)}catch{}}
+    sessionRef.current=next;setSession(next);setReady(true);
    });
    return()=>subscription.unsubscribe();
   }catch{setError("Account service is temporarily unavailable.");setReady(true)}
  },[]);
  const getAccessToken=useCallback(async()=>{
   if(!client)throw new Error("Account service is temporarily unavailable.");
+  const current=sessionRef.current;if(current?.access_token&&(current.expires_at??0)>Date.now()/1000+45)return current.access_token;
   const {data,error}=await client.auth.getSession();
   if(error||!data.session)throw new Error("Please sign in again.");
-  return data.session.access_token;
+  sessionRef.current=data.session;return data.session.access_token;
  },[client]);
- const onExpired=useCallback(async()=>{if(client)await client.auth.signOut({scope:"local"}).catch(()=>{});setSession(null);setMode("google");setError("Please sign in again to continue.")},[client]);
+ const onExpired=useCallback(async()=>{if(client)await client.auth.signOut({scope:"local"}).catch(()=>{});sessionRef.current=null;setSession(null);setMode("google");setError("Please sign in again to continue.")},[client]);
  function switchMode(next:Mode){setMode(next);setPassword("");setNotice("");setError("")}
  async function googleSignIn(){
   if(!client||busy)return;setBusy(true);setError("");setNotice("");
+  if(window.location.hostname==="oneshotgs.com"){window.location.replace(AUTH_ORIGIN+destination+"?exam="+initialExam);return}
   try{
    const redirectTo=new URL(destination+"?exam="+initialExam,window.location.origin).toString();
-   try{sessionStorage.setItem("oneshotgs-oauth-pending",JSON.stringify({exam:initialExam,destination,at:Date.now()}))}catch{}
+   const pending=JSON.stringify({exam:initialExam,destination,at:Date.now()});try{sessionStorage.setItem(OAUTH_PENDING,pending)}catch{}try{localStorage.setItem(OAUTH_PENDING,pending)}catch{}
    const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo,queryParams:{prompt:"select_account"}}});
-   if(error){setError("Google sign-in is temporarily unavailable. Please try again.");setBusy(false);try{sessionStorage.removeItem("oneshotgs-oauth-pending")}catch{}}
+   if(error){setError("Google sign-in is temporarily unavailable. Please try again.");setBusy(false);try{sessionStorage.removeItem(OAUTH_PENDING);localStorage.removeItem(OAUTH_PENDING)}catch{}}
   }catch{setError("Unable to connect to Google. Please try again.");setBusy(false)}
  }
  async function submit(e:React.FormEvent<HTMLFormElement>){
@@ -94,15 +99,15 @@ export default function PartnerAuth({initialExam,view="partner",scope="preview"}
    }
   }catch{setError("Unable to connect. Please try again.")}finally{setBusy(false)}
  }
- async function signOut(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;setSession(null);switchMode("google")}catch{setError("Unable to sign out. Try again.")}finally{setBusy(false)}}
- if(!ready)return <section className="partner-panel quiz-loading" role="status">Loading your account…</section>;
+ async function signOut(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;sessionRef.current=null;setSession(null);switchMode("google")}catch{setError("Unable to sign out. Try again.")}finally{setBusy(false)}}
+ if(!ready)return <section className="match-skeleton" role="status"><span className="match-spinner" aria-hidden="true"/> Loading your account…</section>;
  if(session&&mode!=="reset")return <div className="partner-stack">
-  <div className="partner-account"><span>Signed in to <strong>OneShotGS</strong></span><div className="profile-nav-actions">{view==="partner"&&<Link href={"/profile?exam="+initialExam}>My profile</Link>}<button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div></div>
+  <div className="partner-account"><span>Signed in to <strong>OneShotGS</strong></span><div className="profile-nav-actions">{view!=="profile"&&<Link href={"/profile?exam="+initialExam}>My profile</Link>}<button className="text-button" onClick={()=>void signOut()} disabled={busy}>Sign out</button></div></div>
   {error&&<p className="notice" role="alert">{error}</p>}
-  {client&&(view==="profile"?<AccountProfile key={session.user.id} client={client} user={session.user} scope={scope} initialExam={initialExam}/>:<PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired} client={client} userId={session.user.id} scope={scope}/>)}
+  {client&&(view==="profile"?<AccountProfile key={session.user.id} client={client} user={session.user} scope={scope} initialExam={initialExam}/>:view==="chat"?<PartnerChat key={session.user.id} exam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired}/>:<PartnerBoard key={session.user.id} initialExam={initialExam} getAccessToken={getAccessToken} onExpired={onExpired} client={client} userId={session.user.id} scope={scope}/>)}
  </div>;
  if(mode==="google")return <section className="partner-panel auth-panel auth-google-panel">
-  <div className="auth-head"><h2>Welcome to OneShotGS</h2><p>{view==="profile"?"Sign in to set your study plan and manage your account.":"Sign in to find a study partner. Your profile stays connected to your account wherever you study."}</p></div>
+  <div className="auth-head"><h2>Welcome to OneShotGS</h2><p>{view==="profile"?"Sign in to set your study plan and manage your account.":view==="chat"?"Sign in to open your private study room.":"Sign in to find a study partner. Your profile stays connected to your account."}</p></div>
   {error&&<p className="notice" role="alert">{error}</p>}
   <button type="button" className="primary auth-google" disabled={busy||!client} onClick={()=>void googleSignIn()}>{busy?"Connecting to Google…":"Continue with Google →"}</button>
   <button type="button" className="text-button auth-email-link" disabled={busy} onClick={()=>switchMode("login")}>Already use an email and password? Sign in</button>
