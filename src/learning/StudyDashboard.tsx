@@ -18,11 +18,11 @@ function findResume(exam:ExamTrack):Resume|null{
  const stamp=Number(s.updatedAt)||0;if(path&&stamp>=last){last=stamp;chosen={path,title,answered:s.answers.filter((a:unknown)=>typeof a==="number"&&a!==-1).length,count:s.items.length}}
  }return chosen}catch{return null}
 }
-export default function StudyDashboard({exam,groups,day,week}:{exam:ExamTrack;groups:{topic:string;ids:string[]}[];day:string;week:string}){
+export default function StudyDashboard({exam,groups,day,week,dailyCount,weeklyCount}:{exam:ExamTrack;groups:{topic:string;ids:string[]}[];day:string;week:string;dailyCount:number;weeklyCount:number}){
  const [study,setStudy]=useState<Study>(EMPTY),[resume,setResume]=useState<Resume|null>(null),[loaded,setLoaded]=useState(false);
  useEffect(()=>{function refresh(){setStudy(readStudy());setResume(findResume(exam));setLoaded(true)}refresh();trackEvent("desk_view",exam);window.addEventListener("storage",refresh);window.addEventListener("focus",refresh);window.addEventListener("oneshotgs-study-changed",refresh);return()=>{window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh);window.removeEventListener("oneshotgs-study-changed",refresh)}},[exam]);
  const labels=useMemo(()=>groups.flatMap(g=>g.ids.map(id=>({id,topic:g.topic}))),[groups]);
- const m=studyMetrics(study,labels),daily=Math.min(15,labels.length),weekly=Math.min(50,labels.length);
+ const m=studyMetrics(study,labels),daily=dailyCount,weekly=weeklyCount;
  const last7=Array.from({length:7},(_,i)=>{const d=new Date(day+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-(6-i));return d.toISOString().slice(0,10)});
  const max=Math.max(1,...last7.map(d=>m.days[d]?.attempts??0));
  return <div className="study-stack">
