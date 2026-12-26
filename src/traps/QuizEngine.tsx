@@ -14,7 +14,7 @@ type Counts={correct:number;wrong:number};
 type Community={counts:Record<string,Counts>;highestScore:number|null;error:boolean};
 const EMPTY_COMMUNITY:Community={counts:{},highestScore:null,error:false};
 const num=(n:number)=>n.toLocaleString("en-IN");
-function CommunityLine({counts,error}:{counts?:Counts;error:boolean}){return <p className="community-line" title="First submitted answers per browser; skipped answers are not counted.">{counts?<><span>Community ({num(counts.correct+counts.wrong)} responses)</span><span className="community-correct"><strong>{num(counts.correct)}</strong> correct</span><span className="community-wrong"><strong>{num(counts.wrong)}</strong> wrong</span></>:error?"Community stats unavailable":"Community stats loading…"}</p>}
+function CommunityLine({counts,error}:{counts?:Counts;error:boolean}){return <p className="community-line" title="First submitted answers per browser; skipped answers are not counted.">{counts?<><span>Community ({num(counts.correct+counts.wrong)} {counts.correct+counts.wrong===1?"response":"responses"})</span><span className="community-correct"><strong>{num(counts.correct)}</strong> correct</span><span className="community-wrong"><strong>{num(counts.wrong)}</strong> wrong</span></>:error?"Community stats unavailable":"Community stats loading…"}</p>}
 
 
 function outcome(a:Attempt){return a.selected===SKIP?"Skipped":a.correct?"Correct":"Incorrect"}

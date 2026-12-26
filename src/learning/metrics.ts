@@ -1,5 +1,5 @@
 import type {Study} from "@/traps/study-store";
-export type QuestionLabel={id:string;topic:string;chapter:string};
+export type QuestionLabel={id:string;topic:string};
 export function studyMetrics(study:Study,questions:QuestionLabel[],now=Date.now()){
  const byTopic=new Map<string,{name:string;attempts:number;correct:number;coverage:number}>();
  let attempts=0,correct=0,covered=0,mistakes=0,due=0,saved=0;
