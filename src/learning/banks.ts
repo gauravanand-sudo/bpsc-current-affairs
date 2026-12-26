@@ -1,0 +1,13 @@
+import {bpscQuizIds} from "@/bpsc/catalog";
+import {getBpscQuiz} from "@/bpsc/quiz-catalog";
+import {allQuestions} from "@/traps/catalog";
+import {fixedSet,isTrack,isKind,validPeriod,type ExamTrack,type SetKind} from "./schedule";
+export function examQuestions(track:ExamTrack){return track==="bpsc"?bpscQuizIds.flatMap(id=>getBpscQuiz(id)?.questions??[]):allQuestions}
+export function learningBank(exam:ExamTrack,kind:SetKind,period:string){
+ if(!validPeriod(kind,period))return null;
+ const pool=examQuestions(exam);
+ const questions=kind==="revision"?pool:fixedSet(pool,exam+":"+kind+":"+period,kind==="daily"?15:50);
+ return {id:"learning:"+exam+":"+kind+":"+period,questions,bpsc:exam==="bpsc",fixed:kind!=="revision",durationSeconds:kind==="weekly"?questions.length*72:undefined};
+}
+export function parseLearningBank(id:string){const [prefix,exam,kind,period,...rest]=id.split(":");return prefix==="learning"&&isTrack(exam)&&isKind(kind)&&!rest.length?learningBank(exam,kind,period):null}
+export function questionIndex(){return [...examQuestions("bpsc"),...examQuestions("upsc")]}

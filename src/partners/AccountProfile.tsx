@@ -4,6 +4,7 @@ import {useCallback,useEffect,useState,useRef} from "react";
 import type {SupabaseClient,User} from "@supabase/supabase-js";
 import {EXAMS,FOCUS,SLOTS,GOALS,type Exam,type Focus,type Slot,type Goal} from "./options";
 import {defaultPlan,cleanPlan,initials,summarizeStudy,LANGUAGES,STAGES,PLAN_FIELDS,type AccountPlan,type Scope} from "./profile";
+import {SyncControl} from "@/learning/sync";
 import {readStudy} from "@/traps/study-store";
 
 export default function AccountProfile({client,user,scope,initialExam}:{client:SupabaseClient;user:User;scope:Scope;initialExam:Exam}){
@@ -18,7 +19,7 @@ export default function AccountProfile({client,user,scope,initialExam}:{client:S
   }catch{setError("Could not load your profile. Please try again.");}finally{setLoading(false)}
  },[client,user.id,scope,initialExam]);
  useEffect(()=>{void load()},[load]);
- useEffect(()=>{const update=()=>setStats(summarizeStudy(readStudy()));update();window.addEventListener("storage",update);window.addEventListener("focus",update);return()=>{window.removeEventListener("storage",update);window.removeEventListener("focus",update)}},[]);
+ useEffect(()=>{const update=()=>setStats(summarizeStudy(readStudy()));update();window.addEventListener("oneshotgs-study-changed",update);window.addEventListener("storage",update);window.addEventListener("focus",update);return()=>{window.removeEventListener("oneshotgs-study-changed",update);window.removeEventListener("storage",update);window.removeEventListener("focus",update)}},[]);
  async function save(e:React.FormEvent){
   e.preventDefault();if(lock.current)return;const plan=cleanPlan(draft);if(!plan){setError("Please check your study preferences.");return}
   lock.current=true;setBusy(true);setError("");setStatus("");
@@ -69,13 +70,14 @@ export default function AccountProfile({client,user,scope,initialExam}:{client:S
    <dl className="profile-details"><div><dt>Exam</dt><dd>{EXAMS[plan.exam]} {plan.target_year}</dd></div><div><dt>Stage</dt><dd>{STAGES[plan.stage]}</dd></div><div><dt>Focus</dt><dd>{FOCUS[plan.focus]}</dd></div><div><dt>Daily target</dt><dd>{plan.goal} MCQs</dd></div><div><dt>Study time</dt><dd>{SLOTS[plan.slot]}</dd></div><div><dt>Language</dt><dd>{LANGUAGES[plan.language]}</dd></div></dl>
    {examHref&&<Link className="primary profile-practice" href={examHref}>Start practising →</Link>}
   </section>}
-  <section className="partner-panel profile-progress"><div className="partner-panel-head"><div><h2>Practice overview</h2><p>All exams · this browser only</p></div></div>
+  <section className="partner-panel profile-progress"><div className="partner-panel-head"><div><h2>Practice overview</h2><p>All exams · practice history</p></div></div>
    <div className="profile-stats"><div><strong>{stats.questions}</strong><span>Questions tried</span></div><div><strong>{stats.accuracy===null?"—":stats.accuracy+"%"}</strong><span>Accuracy</span></div><div><strong>{stats.mistakes}</strong><span>To revise</span></div><div><strong>{stats.bookmarks}</strong><span>Bookmarks</span></div></div>
-   <p className="partner-privacy">Your practice history stays on this device, even when signed out.</p>
+   <SyncControl client={client} userId={user.id} scope={scope}/>
   </section>
   <section className="partner-panel profile-partner"><div><h2>Study partner</h2><p>Match by exam, focus and daily goals. Confirm your name to appear on the matching board.</p></div><Link className="secondary" href={"/partner?exam="+plan.exam}>Open board →</Link></section>
   <section className="partner-panel profile-security"><div className="partner-panel-head"><h2>Account & privacy</h2></div><dl className="profile-details"><div className="profile-full"><dt>Sign-in email</dt><dd className="profile-email">{user.email||"Not available"}</dd></div><div><dt>Sign-in method</dt><dd>{user.app_metadata?.provider==="google"?"Google":"Email"}</dd></div><div><dt>Privacy</dt><dd>Private profile</dd></div></dl>
-   <div className="profile-account-actions"><Link href="/privacy">Privacy policy</Link><Link href="/contact">Account support</Link>{saved&&<button className="text-button neutral" disabled={busy} onClick={()=>void remove()}>Delete study profile</button>}</div>
+   <div className="profile-account-actions"><Link href={"/study?exam="+plan.exam}>Study Desk</Link>{user.app_metadata?.oneshotgs_admin===true&&<Link href="/admin">Operator inbox</Link>}<Link href="/privacy">Privacy policy</Link><Link href="/contact">Account support</Link>{saved&&<button className="text-button neutral" disabled={busy} onClick={()=>void remove()}>Delete study profile</button>}</div>
   </section>
  </div>;
 }
+

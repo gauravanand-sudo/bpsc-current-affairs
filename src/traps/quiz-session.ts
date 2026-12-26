@@ -1,11 +1,11 @@
 import type {Question} from "./catalog";
 export type Mode="practice"|"exam";
-export type Filter="all"|"unattempted"|"mistakes"|"bookmarks";
+export type Filter="all"|"unattempted"|"mistakes"|"bookmarks"|"due";
 export type Format=Filter|"retry-incorrect"|"retry-skipped";
 export type SavedItem={id:string;order:number[]};
 export const SKIP=-1;
 export type QuizSession={
- version:2;id:string;learnerId:string;mode:Mode;negative:boolean;filter:Filter;format:Format;topic:string;limit:string;
+ version:2;updatedAt?:number;deadline?:number;durationSeconds?:number;id:string;learnerId:string;mode:Mode;negative:boolean;filter:Filter;format:Format;topic:string;limit:string;
  items:SavedItem[];answers:(number|null)[];drafts:(number|null)[];marked:boolean[];index:number;phase:"running"|"paused"|"done";
 };
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -27,7 +27,7 @@ export function parseSession(raw:string,questions:Question[],bpsc:boolean):QuizS
  try{
   const input=JSON.parse(raw);
   if(!input||![1,2].includes(input.version)||!validUuid(input.id)||!validUuid(input.learnerId)||!["practice","exam"].includes(input.mode)||typeof input.negative!=="boolean"||
-   !["all","unattempted","mistakes","bookmarks"].includes(input.filter)||!["all","unattempted","mistakes","bookmarks","retry-incorrect","retry-skipped"].includes(input.format)||typeof input.topic!=="string"||
+   !["all","unattempted","mistakes","bookmarks","due"].includes(input.filter)||!["all","unattempted","mistakes","bookmarks","due","retry-incorrect","retry-skipped"].includes(input.format)||typeof input.topic!=="string"||
    !["10","25","50","all"].includes(input.limit)||!["running","paused","done"].includes(input.phase)||!Array.isArray(input.items)||input.items.length===0||input.items.length>questions.length||
    !Array.isArray(input.answers)||input.answers.length>input.items.length||!Number.isInteger(input.index)||input.index<0||input.index>=input.items.length||
    new Set(input.items.map((i:SavedItem)=>i.id)).size!==input.items.length)return null;
@@ -36,6 +36,7 @@ export function parseSession(raw:string,questions:Question[],bpsc:boolean):QuizS
    const q=map.get(item.id);if(!q||!Array.isArray(item.order)||item.order.length!==q.options.length+(bpsc?1:0)||new Set(item.order).size!==item.order.length)return null;
    if(item.order.some(i=>!Number.isInteger(i)||(i===SKIP?!bpsc:i<0||i>=q.options.length)))return null;
   }
+  if(input.deadline!==undefined&&(!Number.isFinite(input.deadline)||!Number.isFinite(input.durationSeconds)||input.durationSeconds<=0||input.durationSeconds>86400||input.mode!=="exam"))return null;
   const n=input.items.length;
   let s:QuizSession;
   if(input.version===1){
@@ -66,7 +67,7 @@ export function pauseSession(s:QuizSession):QuizSession{return s.phase==="runnin
 export function resumeSession(s:QuizSession):QuizSession{return s.phase==="paused"?{...s,phase:"running"}:s}
 // A reattempt is always a new attempt with no old selections or marks.
 export function restartSession(s:QuizSession,id:string,items=s.items,mode=s.mode,format=s.format):QuizSession{
- return {...s,id,items,mode,format,answers:items.map(()=>null),drafts:items.map(()=>null),marked:items.map(()=>false),index:0,phase:"running"};
+ const {deadline:oldDeadline,durationSeconds,...rest}=s;void oldDeadline;return {...rest,...(durationSeconds&&mode==="exam"?{durationSeconds,deadline:Date.now()+durationSeconds*1000}:{}),id,items,mode,format,answers:items.map(()=>null),drafts:items.map(()=>null),marked:items.map(()=>false),index:0,phase:"running"};
 }
 function replace<T>(array:T[],index:number,value:T):T[]{const next=[...array];next[index]=value;return next}
 export function gotoQuestion(s:QuizSession,index:number):QuizSession{return s.phase==="running"&&Number.isInteger(index)&&index>=0&&index<s.items.length?{...s,index}:s}
@@ -81,4 +82,5 @@ export function submitPractice(s:QuizSession):QuizSession{
 export function toggleReview(s:QuizSession):QuizSession{return s.phase==="running"?{...s,marked:replace(s.marked,s.index,!s.marked[s.index])}:s}
 export function finishSession(s:QuizSession):QuizSession{return s.phase==="running"?{...s,answers:s.answers.map(a=>a??SKIP),drafts:s.drafts.map(()=>null),phase:"done"}:s}
 export function answerCount(s:QuizSession){return s.answers.filter(a=>a!==null&&a!==SKIP).length}
+
 

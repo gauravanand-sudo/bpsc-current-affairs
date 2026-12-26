@@ -1,5 +1,5 @@
 "use client";
-import {createClient,type SupabaseClient,type Session} from "@supabase/supabase-js";
+import {type SupabaseClient,type Session} from "@supabase/supabase-js";
 import {useCallback,useEffect,useState,useRef} from "react";
 import PartnerBoard from "./PartnerBoard";
 import AccountProfile from "./AccountProfile";
@@ -9,15 +9,7 @@ import Link from "next/link";
 import type {Scope} from "./profile";
 import type {Exam} from "./options";
 
-let browserClient:SupabaseClient|undefined;
-function getAuthClient(){
- if(browserClient)return browserClient;
- const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
- const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
- if(!url||!key)throw new Error("Account service is temporarily unavailable.");
- browserClient=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"oneshotgs-account-v1"}});
- return browserClient;
-}
+import {getAuthClient} from "./auth-client";
 type Mode="google"|"login"|"register"|"forgot"|"reset"|"resend";
 const safeMessage=(mode:Mode,error:{message:string;code?:string})=>{
  if(error.code==="email_not_confirmed")return "Your email is not verified yet. Check your inbox and spam folder, or request a new verification link below.";
@@ -129,3 +121,4 @@ export default function PartnerAuth({initialExam,view="partner",scope="preview"}
   <p className="auth-footnote">Your email stays private. <a href="/privacy">Privacy policy</a>. No account is needed to practise MCQs.</p>
  </section>;
 }
+
