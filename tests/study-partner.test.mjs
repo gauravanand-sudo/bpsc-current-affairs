@@ -14,3 +14,14 @@ test("explain only actual alignment without artificial scores",()=>{
  assert.deepEqual(matchReasons(me,profile("other",{focus:"mixed",slot:"morning",goal:100})),["Same exam"]);
  assert.deepEqual(matchReasons(me,profile("different",{exam:"upsc"})),[]);
 });
+const {cleanSharedName,partnerName,partnerInitials}=await import("../src/partners/options.ts");
+test("study names are familiar, explicitly shared and never contact details",()=>{
+ assert.equal(cleanSharedName("  Ananya   Singh  "),"Ananya Singh");
+ assert.equal(cleanSharedName("कविता शर्मा"),"कविता शर्मा");
+ assert.equal(cleanSharedName("someone@example.com"),undefined);
+ assert.equal(cleanSharedName("+91 9000000000"),undefined);
+ assert.equal(cleanSharedName(null),null);
+ assert.equal(partnerName({...me,displayName:"Ananya Singh"}),"Ananya Singh");
+ assert.equal(partnerInitials({...me,displayName:"Ananya Singh"}),"AS");
+ assert.equal(partnerName({...me,displayName:null}),me.alias);
+});

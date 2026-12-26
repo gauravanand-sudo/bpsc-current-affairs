@@ -25,5 +25,5 @@ export async function verifiedPartner(request:NextRequest){
  if(authError){const status=authError.status;const invalid=status===400||status===401||status===403;return {error:response({error:invalid?"Your session has expired. Sign in again.":"Could not verify your session. Please retry."},invalid?401:503)} as const}
  if(!user||user.is_anonymous||!user.email||!user.email_confirmed_at)return {error:response({error:"Sign in with a verified account."},401)} as const;
  const owner=createHmac("sha256",secret).update(JSON.stringify(["study-partner:account:v1",scope,user.id])).digest("hex");
- return {client,scope,secret,owner,authMs} as const;
+ return {client,scope,secret,owner,authMs,userId:user.id} as const;
 }

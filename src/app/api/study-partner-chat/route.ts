@@ -23,9 +23,9 @@ export async function POST(request:NextRequest){
    if(!["spam","harassment","unsafe","other"].includes(input.reason))return response({error:"Choose a report reason."},400);payload.reason=input.reason;
    if(input.messageId!==undefined){if(typeof input.messageId!=="string"||!cursor.test(input.messageId))return response({error:"Invalid reported message."},400);payload.messageId=input.messageId}
   }
-  const auth=await verifiedPartner(request);if(auth.error)return auth.error;const {client,scope,secret,owner,authMs}=auth;
+  const auth=await verifiedPartner(request);if(auth.error)return auth.error;const {client,scope,secret,owner,authMs,userId}=auth;
   const start=performance.now();
-  const {data,error}=await client.rpc("oneshotgs_study_partner_chat",{p_scope:scope,p_secret:secret,p_owner:owner,p_action:action,p_payload:payload});
+  const {data,error}=await client.rpc("oneshotgs_study_partner_chat_live",{p_scope:scope,p_secret:secret,p_owner:owner,p_user:userId,p_action:action,p_payload:payload});
   if(error||!data||typeof data!=="object")return response({error:"Chat is temporarily unavailable. Try again."},503);
   return response(data,200,"auth;dur="+authMs+", db;dur="+Math.round(performance.now()-start));
  }catch{console.error("Study partner chat request failed");return response({error:"Chat is temporarily unavailable. Try again."},503)}

@@ -8,7 +8,7 @@ export type Focus=keyof typeof FOCUS;
 export type Slot=keyof typeof SLOTS;
 export type Checkin=keyof typeof CHECKINS;
 export type Goal=typeof GOALS[number];
-export type Profile={id:string;alias:string;exam:Exam;focus:Focus;slot:Slot;goal:Goal};
+export type Profile={id:string;alias:string;displayName?:string|null;exam:Exam;focus:Focus;slot:Slot;goal:Goal};
 export type Pair={id:string;status:"pending"|"accepted";direction:"incoming"|"outgoing";peer:Profile;myCheckin:Checkin|null;peerCheckin:Checkin|null};
 export type Board={me:Profile|null;pair:Pair|null;candidates:Profile[];error?:string|null};
 export const EMPTY_BOARD:Board={me:null,pair:null,candidates:[]};
@@ -28,3 +28,13 @@ export function matchReasons(me:Profile,profile:Profile):string[]{
  if(me.goal===profile.goal)reasons.push("Same daily target");
  return reasons.length?reasons:["Same exam"];
 }
+
+// Names are user-provided and optional; no email or private account data is shared.
+export function cleanSharedName(input:unknown):string|null|undefined{
+ if(input===null)return null;if(typeof input!=="string")return undefined;
+ const name=input.trim().replace(/\s+/g," ");
+ if(!name)return null;
+ return Array.from(name).length<=60&&/^[\p{L}\p{M} .’'\-]+$/u.test(name)&&/\p{L}/u.test(name)?name:undefined;
+}
+export function partnerName(profile:Profile){return profile.displayName||profile.alias}
+export function partnerInitials(profile:Profile){return profile.displayName?profile.displayName.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase():profile.alias.slice(-2)}
