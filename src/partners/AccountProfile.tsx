@@ -61,7 +61,7 @@ export default function AccountProfile({client,user,scope,initialExam}:{client:S
     <label>Daily MCQ target<select value={draft.goal} onChange={e=>change("goal",Number(e.target.value) as Goal)}>{GOALS.map(n=><option key={n} value={n}>{n} MCQs/day</option>)}</select></label>
     <label>Study time (IST)<select value={draft.slot} onChange={e=>change("slot",e.target.value as Slot)}>{Object.entries(SLOTS).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
     <label>Study language<select value={draft.language} onChange={e=>change("language",e.target.value as AccountPlan["language"])}>{Object.entries(LANGUAGES).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
-    <p className="partner-privacy">Your saved name and email stay private. You can separately choose a name to share on the matching board.</p>
+    <p className="partner-privacy">Your saved name and email stay private. Joining the matching board requires confirming a name to share.</p>
     <button className="primary" type="submit" disabled={busy}>{busy?"Saving…":"Save profile →"}</button>
    </form>
   </section>:<section className="partner-panel profile-plan">
@@ -73,7 +73,7 @@ export default function AccountProfile({client,user,scope,initialExam}:{client:S
    <div className="profile-stats"><div><strong>{stats.questions}</strong><span>Questions tried</span></div><div><strong>{stats.accuracy===null?"—":stats.accuracy+"%"}</strong><span>Accuracy</span></div><div><strong>{stats.mistakes}</strong><span>To revise</span></div><div><strong>{stats.bookmarks}</strong><span>Bookmarks</span></div></div>
    <p className="partner-privacy">Your practice history stays on this device, even when signed out.</p>
   </section>
-  <section className="partner-panel profile-partner"><div><h2>Study partner</h2><p>Match by exam, focus and daily goals. Choose whether to share your name on the matching board.</p></div><Link className="secondary" href={"/partner?exam="+plan.exam}>Open board →</Link></section>
+  <section className="partner-panel profile-partner"><div><h2>Study partner</h2><p>Match by exam, focus and daily goals. Confirm your name to appear on the matching board.</p></div><Link className="secondary" href={"/partner?exam="+plan.exam}>Open board →</Link></section>
   <section className="partner-panel profile-security"><div className="partner-panel-head"><h2>Account & privacy</h2></div><dl className="profile-details"><div className="profile-full"><dt>Sign-in email</dt><dd className="profile-email">{user.email||"Not available"}</dd></div><div><dt>Sign-in method</dt><dd>{user.app_metadata?.provider==="google"?"Google":"Email"}</dd></div><div><dt>Privacy</dt><dd>Private profile</dd></div></dl>
    <div className="profile-account-actions"><Link href="/privacy">Privacy policy</Link><Link href="/contact">Account support</Link>{saved&&<button className="text-button neutral" disabled={busy} onClick={()=>void remove()}>Delete study profile</button>}</div>
   </section>

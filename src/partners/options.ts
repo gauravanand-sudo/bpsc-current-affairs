@@ -29,12 +29,14 @@ export function matchReasons(me:Profile,profile:Profile):string[]{
  return reasons.length?reasons:["Same exam"];
 }
 
-// Names are user-provided and optional; no email or private account data is shared.
+// Names are user-provided and required for new matching; no email or private account data is shared.
 export function cleanSharedName(input:unknown):string|null|undefined{
  if(input===null)return null;if(typeof input!=="string")return undefined;
  const name=input.trim().replace(/\s+/g," ");
  if(!name)return null;
  return Array.from(name).length<=60&&/^[\p{L}\p{M} .’'\-]+$/u.test(name)&&/\p{L}/u.test(name)?name:undefined;
 }
-export function partnerName(profile:Profile){return profile.displayName||profile.alias}
-export function partnerInitials(profile:Profile){return profile.displayName?profile.displayName.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase():profile.alias.slice(-2)}
+export function partnerName(profile:Profile){return profile.displayName||"Name pending"}
+export function partnerInitials(profile:Profile){return profile.displayName?profile.displayName.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase():"–"}
+
+export function isNamedPartner(profile:Profile){return !!cleanSharedName(profile.displayName)}

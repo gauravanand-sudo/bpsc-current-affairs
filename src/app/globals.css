@@ -613,3 +613,5 @@ html:has(.quiz-panel[aria-label="Question paper"]),body:has(.quiz-panel[aria-lab
 
 /* Shared study names and live matching */
 .match-form .match-name-field{grid-column:1/-1}.match-form .match-name-field input{width:100%;min-height:45px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px}.match-form .match-name-field input:disabled{opacity:.55}.match-form .match-name-consent{margin-top:-5px}.match-profile-actions{display:grid;gap:1px;justify-items:end}.match-live{display:inline-flex;gap:5px;align-items:center;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}.match-live>span{width:6px;height:6px;border-radius:50%;background:#a3a9b0}.match-live[data-live=true]{color:#38676a}.match-live[data-live=true]>span{background:#45847f}.match-person strong{overflow-wrap:anywhere}.match-end{margin-top:14px}.chat-room-head h2{overflow-wrap:anywhere}@media(max-width:480px){.match-profile-actions button{font-size:11px}.match-live{font-size:10px}}
+
+.match-name-footer{margin-top:14px;align-items:center}.match-name-footer .secondary{font-size:12px}

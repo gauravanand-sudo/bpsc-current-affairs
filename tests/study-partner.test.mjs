@@ -23,5 +23,5 @@ test("study names are familiar, explicitly shared and never contact details",()=
  assert.equal(cleanSharedName(null),null);
  assert.equal(partnerName({...me,displayName:"Ananya Singh"}),"Ananya Singh");
  assert.equal(partnerInitials({...me,displayName:"Ananya Singh"}),"AS");
- assert.equal(partnerName({...me,displayName:null}),me.alias);
+ assert.equal(partnerName({...me,displayName:null}),"Name pending");
 });
