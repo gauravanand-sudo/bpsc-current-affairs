@@ -19,7 +19,7 @@ export default function BpscSection({id}:{id:BpscSectionId}) {
    <div className="hub-community directory-community"><DailyUpdate/><Link className="partner-shortcut" href="/study?exam=bpsc">Study Desk →</Link><Link className="partner-shortcut" href="/partner?exam=bpsc">Find a study partner <span aria-hidden="true">↗</span></Link></div>
    {section.children.length>0&&<div className="directory">{section.children.map(child=><Link className="directory-row" href={bpscPaths[child]} key={child}><div><h2>{bpscSections[child].label}</h2></div><span><b aria-hidden="true">→</b></span></Link>)}</div>}
    {section.resources.map(pdf=><article className="bpsc-resource" aria-labelledby={pdf.id+"-title"} key={pdf.id}>
-      <div><h2 id={pdf.id+"-title"}>{pdf.title}</h2><p className="bpsc-meta">{pdf.questions} MCQs{isBpscQuizId(pdf.id)?"":" · "+pdf.pages+" pages · PDF"}</p>{pdf.description&&<p className="bpsc-meta">{pdf.description}</p>}</div>
+      <div><h2 id={pdf.id+"-title"}>{pdf.title}</h2><p className="bpsc-meta">{pdf.questions!==undefined?pdf.questions+" MCQs"+(isBpscQuizId(pdf.id)?"":" · "):""}{!isBpscQuizId(pdf.id)&&pdf.pages+" pages · PDF"}</p>{pdf.description&&<p className="bpsc-meta">{pdf.description}</p>}</div>
       <div className="bpsc-resource-actions">{isBpscQuizId(pdf.id)&&<Link className="primary" href={bpscQuizPath(pdf.id)}>Start quiz →</Link>}<a className={isBpscQuizId(pdf.id)?"secondary":"primary"} href={pdf.url} target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a className="secondary" href={pdf.url} download aria-label={"Download "+pdf.title+" PDF"}>Download ↓</a></div>
     </article>)}
    {notes.length>0&&<aside className="bpsc-section-note" aria-label="Source information">{notes.map(note=><p key={note}>{note}</p>)}</aside>}
