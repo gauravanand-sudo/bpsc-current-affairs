@@ -9,7 +9,7 @@ export function TelegramAction({course,secondary=false}:{course?:Course;secondar
 
 function CourseCard({course}:{course:Course}){
  return <Link className={"course-card "+(course.track==="72nd-mains"?"course-card--mains":"course-card--daily")} href={coursePath(course)}>
-  <div className="course-card-top"><span>{course.tag}</span><span className="course-arrow" aria-hidden="true">↗</span></div>
+  <div className="course-card-top"><span>{course.tag}</span></div>
   <h3>{course.name}</h3>
   <ul>{course.highlights.map(h=><li key={h}>{h}</li>)}</ul>
   <div className="course-card-bottom"><span>Planned start <time dateTime={course.launch}>{launchLabel(course)}</time></span><span className="course-card-link">Explore course <span aria-hidden="true">→</span></span></div>
@@ -20,8 +20,8 @@ export default function CourseHub(){
   <section className="course-hero" aria-labelledby="course-hero-title">
    <div className="course-hero-copy">
     <p className="course-kicker">BPSC · 2027 COURSE PROGRAMME</p>
-    <h1 id="course-hero-title">Study with clarity.<br/><em>Revise with confidence.</em></h1>
-    <p className="course-hero-lede">One integrated note system. Daily guidance. Concept testing that brings your knowledge back when you need it most.</p>
+    <h1 id="course-hero-title">Study once.<br/><em>Remember more.</em></h1>
+    <p className="course-hero-lede">One concise source. Daily guidance. Concept tests and spaced revision that help you recall what you learn.</p>
     <div className="course-actions"><TelegramAction/><a className="course-button course-button--outline" href="#course-catalogue">Explore courses <span aria-hidden="true">↓</span></a></div>
    </div>
    <div className="course-hero-image"><Image src="/images/courses/bpsc-study.webp" alt="An aspirant focused on her study notes at a desk" width={1200} height={800} sizes="(max-width: 760px) 100vw, 46vw" preload/></div>
