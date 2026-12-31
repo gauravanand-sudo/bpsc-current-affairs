@@ -1,6 +1,5 @@
-import Link from "next/link";
 import ExamHub from "@/components/ExamHub";
-import {bpscMetadata} from "@/bpsc/BpscSection";
-import {bpscPaths} from "@/bpsc/catalog";
-export const metadata=bpscMetadata("home");
-export default function Page(){return <ExamHub selected="bpsc"><section className="featured-test"><h1><span>72ND BPSC PRELIMS</span>MCQ Practice</h1><Link className="featured-cta" href={bpscPaths.prelims}>Explore MCQs <span aria-hidden>→</span></Link></section><section className="featured-test featured-notes"><h2><span>72ND BPSC MAINS</span>Essay Writing</h2><Link className="featured-cta" href={bpscPaths.mains}>Explore Mains <span aria-hidden>→</span></Link></section></ExamHub>}
+import CourseHub from "@/bpsc/CourseHub";
+import type {Metadata} from "next";
+export const metadata:Metadata={title:"BPSC Courses & Practice",description:"Explore planned 72nd BPSC Mains Essay, GS I and GS II courses, plus the 73rd BPSC Prelims and Mains daily guided courses. Existing free practice resources are available now.",alternates:{canonical:"/bpsc"},openGraph:{images:[{url:"/images/courses/bpsc-study.webp",width:1200,height:800}]}};
+export default function Page(){return <ExamHub selected="bpsc" full><CourseHub/></ExamHub>}
