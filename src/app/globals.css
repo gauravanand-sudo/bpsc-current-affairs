@@ -988,3 +988,104 @@ body:has(.launch-page) footer .site-visits{display:none}body:has(.launch-page) f
 @media(max-width:760px){.academy-brand-pair{grid-column:1;grid-row:1;gap:7px}.academy-brand-pair .academy-brand img{width:clamp(104px,28vw,136px)}.academy-bcp-brand{padding-left:7px}.academy-bcp-brand img{width:42px;height:42px}}
 @media(max-width:350px){.academy-brand-pair .academy-brand img{width:100px}.academy-bcp-brand img{width:38px;height:38px}.academy-brand-pair{gap:5px}.academy-bcp-brand{padding-left:5px}}
 body:has(.quiz-panel[aria-label="Question paper"]) .academy-header-inner{display:flex;justify-content:center;min-height:58px}body:has(.quiz-panel[aria-label="Question paper"]) .academy-bcp-brand img{width:44px;height:44px}
+
+/* Institution-style programme and admissions edition. */
+.institution-header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 2px 9px #193b5c0a}
+.institution-masthead{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:8px 0;max-width:1160px;margin:auto}
+.institution-header-actions{display:flex;align-items:center;gap:18px;flex:none}
+.institution-telegram{color:#155477;font-size:13px;font-weight:720;text-decoration:none;white-space:nowrap}
+.institution-header-actions .academy-header-cta{min-height:41px;padding:9px 15px}
+.institution-nav{display:flex;align-items:center;gap:0;justify-content:space-between;border-top:1px solid #e0e7eb;max-width:1160px;margin:auto;min-height:44px;overflow-x:auto;scrollbar-width:none}
+.institution-nav a{color:#173a5a;font-size:13px;line-height:1.4;font-weight:700;white-space:nowrap;text-decoration:none;padding:12px 12px;border-bottom:2px solid transparent}
+.institution-nav a:first-child{padding-left:0}.institution-nav a:last-child{padding-right:0}
+.institution-nav a:hover{border-bottom-color:#bb2942;color:#bb2942}
+body:has(.quiz-panel[aria-label="Question paper"]) .institution-masthead{justify-content:center;min-height:57px;padding:6px}
+body:has(.quiz-panel[aria-label="Question paper"]) .institution-header-actions,body:has(.quiz-panel[aria-label="Question paper"]) .institution-nav{display:none}
+.institution-page{padding-top:13px}
+.institution-page :where(section[id],article[id],div[id]){scroll-margin-top:132px}
+.institution-page .launch-section{margin-top:39px}
+.institution-page h2{font-size:clamp(27px,3.1vw,36px);letter-spacing:-.035em}
+.institution-notice{display:flex;align-items:center;gap:11px;background:#eef5f8;color:#264a65;padding:10px 14px;border-left:3px solid #b92440;font-size:12px;line-height:1.4;margin-bottom:12px}
+.institution-notice strong{color:#a1233b;font-weight:750;white-space:nowrap}
+.institution-notice a{margin-left:auto;color:#124f76;font-size:12px;font-weight:700;white-space:nowrap}
+.institution-hero{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);align-items:stretch;min-height:370px;overflow:hidden;background:#102b4c;color:#fff;border-radius:6px}
+.institution-hero-copy{padding:34px 36px;align-self:center;min-width:0}
+.institution-hero-label{color:#cde4f2;font-size:11px;font-weight:730;letter-spacing:.1em;margin:0 0 15px!important}
+.institution-hero h1{color:#fff;font:770 clamp(38px,4.1vw,53px)/1.05 var(--sans);letter-spacing:-.046em}
+.institution-hero h1 span{color:#ee7689}
+.institution-hero-lede{color:#e7f2f8!important;font-size:clamp(17px,1.9vw,22px)!important;font-weight:680;line-height:1.35!important;margin-top:15px!important}
+.institution-hero-copy>p:not(.institution-hero-label){color:#cfdfeb;font-size:14px;line-height:1.55;margin-top:9px;max-width:490px}
+.institution-hero-copy .launch-actions{margin-top:19px}
+.institution-hero .bcp-identity{color:#e9f4f9;margin-bottom:15px}
+.institution-hero .bcp-identity img{border-color:#9fbdd6}
+.institution-hero-photo{min-width:0;min-height:300px;position:relative;background:#d7e2e8;overflow:hidden}
+.institution-hero-photo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:79% center}
+.institution-hero-brand{position:absolute;bottom:16px;left:16px;right:16px;background:#fff;color:#164266;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px;gap:3px 10px;border-radius:5px;box-shadow:0 4px 16px #102c4d20}
+.institution-hero-brand .bcp-identity{grid-column:1/-1;margin:0;color:#164266}
+.institution-hero-brand .bcp-identity img{width:48px;height:48px;border:1px solid #d5e5ef}
+.institution-hero-brand p{font-size:12px;color:#657a8a}
+.institution-hero-brand .launch-text-link{white-space:nowrap;font-size:12px}
+.institution-product{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(140deg,#0c527d,#0b375b);padding:20px;overflow:hidden}
+.institution-product .launch-product-photos{height:278px}
+.institution-product .launch-product-photos img{max-width:190px}
+.institution-product .launch-product-link{margin-top:12px}
+.institution-seal{display:flex;align-items:center;justify-content:center;padding:25px 16px;background:#07567e}
+.institution-seal img{width:min(92%,300px);height:auto;border-radius:50%;border:4px solid #d7edf7}
+.institution-entry-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dce5eb;margin-top:12px;overflow:hidden;border-radius:5px}
+.institution-entry-points a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;padding:15px 19px;color:#183c58;background:#fff;transition:background .15s}
+.institution-entry-points a+a{border-left:1px solid #dce5eb}
+.institution-entry-points a:hover{background:#edf5f8}
+.institution-entry-points strong{font-size:17px;font-weight:740;letter-spacing:-.02em}
+.institution-entry-points a>span{font-size:12px;color:#627786;grid-row:2;grid-column:1}
+.institution-entry-points i{font-style:normal;color:#0a5d87;font-weight:800;font-size:18px;grid-column:2;grid-row:1/3}
+.institution-stage-links{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+.institution-stage-links a{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid #c7d8e3;background:#f4f8fa;color:#164b6c;border-radius:4px;font-size:12px;font-weight:720}
+.institution-stage-links a:hover{background:#e1eef5}
+.institution-batch{border:1px solid #d2dfe7;border-radius:6px;overflow:hidden;background:#fff}
+.institution-batch+.institution-batch{margin-top:18px}
+.institution-batch-header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#174568;color:white;padding:14px 17px}
+.institution-batch-header h3{font-size:21px;font-weight:730;letter-spacing:-.02em;line-height:1.2}
+.institution-batch-header p{font-size:12px;color:#d6e7f1;line-height:1.4;margin-top:4px}
+.institution-batch-header>span{font-size:12px;color:#dbeaf2;text-align:right;font-weight:630}
+.institution-course-row{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr) minmax(100px,.45fr) auto;gap:15px;padding:17px 18px;align-items:center}
+.institution-course-row+.institution-course-row{border-top:1px solid #dce5eb}
+.institution-course-row:hover{background:#f8fbfd}
+.institution-course-name>p{color:#527890;font-size:11px;font-weight:670;margin-bottom:4px}
+.institution-course-name h3{font:740 clamp(18px,2vw,23px)/1.18 var(--sans);letter-spacing:-.025em;color:#173b57}
+.institution-course-name h3 a{color:inherit}.institution-course-name h3 a:hover{color:#a9243b}
+.institution-course-name>span{display:block;font-size:12px;color:#567184;line-height:1.4;margin-top:5px}
+.institution-course-row ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:12px;line-height:1.42;color:#425f72}
+.institution-course-row li{display:flex;align-items:baseline;gap:7px}
+.institution-course-row li::before{content:"✓";color:#087b6f;font-weight:800}
+.institution-batch-date{display:flex;flex-direction:column;gap:3px;line-height:1.3}
+.institution-batch-date small{color:#62798a;font-size:11px}.institution-batch-date time{color:#173a5a;font-size:15px;font-weight:740;white-space:nowrap}
+.institution-course-actions{display:flex;flex-direction:column;align-items:center;gap:6px}
+.institution-course-actions .launch-button{min-height:39px;padding:8px 12px;font-size:12px;white-space:nowrap}
+.institution-course-actions .launch-text-link{font-size:11px;text-align:center;white-space:nowrap}
+.institution-upsc{display:flex;align-items:center;justify-content:space-between;gap:17px;background:#f1f6f9;border:1px solid #d6e5ee;border-radius:5px;padding:20px 23px;margin-top:25px}
+.institution-upsc h2{font-size:26px}.institution-upsc p:not(.launch-kicker){font-size:13px;color:#526b7e;line-height:1.5;margin-top:6px}
+.institution-upsc .launch-actions{margin:0;flex-shrink:0}
+.institution-page .launch-promise-grid article{border-radius:5px;box-shadow:none;border-top:2px solid #16678e}
+.institution-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.institution-resource-grid a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;padding:15px;border:1px solid #d8e4ec;border-radius:5px;background:#f8fafc;color:#154b6f}
+.institution-resource-grid a:hover{background:#eaf3f7;border-color:#92b4ca}
+.institution-resource-grid a>span:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.institution-resource-grid strong{font-size:14px;line-height:1.35;font-weight:730;color:#164568}
+.institution-resource-grid small{font-size:12px;line-height:1.4;color:#60798b}
+.institution-resource-grid a>span:last-child{font-size:19px;color:#0a5c89;font-weight:700}
+.institution-admission-head{padding:24px 26px 26px;border:1px solid #d7e4ec;border-radius:6px;background:#f0f6f9}
+.institution-admission-head h1{font:760 clamp(30px,4vw,46px)/1.1 var(--sans);letter-spacing:-.045em;color:#123957;margin-top:12px}
+.institution-admission-head p{font-size:15px;color:#526c80;line-height:1.55;margin-top:9px;max-width:760px}
+.institution-admission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.institution-admission-card{display:flex;flex-direction:column;border:1px solid #d6e3eb;border-radius:6px;overflow:hidden;background:white}
+.institution-admission-card>header{background:#174568;padding:17px 19px;color:white}
+.institution-admission-card header h2{color:white;font-size:24px;line-height:1.2}
+.institution-admission-card header p{color:#d4e6f1;font-size:13px;margin-top:5px}
+.institution-admission-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid #dce5eb}
+.institution-admission-row a{color:#16466a;font-size:14px;font-weight:730;line-height:1.4}
+.institution-admission-row time{color:#285a80;font-size:12px;font-weight:740;white-space:nowrap}
+.institution-admission-foot{padding:17px 18px;margin-top:auto}
+.institution-admission-foot p{color:#61788a;font-size:12px;margin-top:8px}
+@media(max-width:1000px){.institution-hero-copy{padding:27px}.institution-course-row{gap:11px;padding:15px 13px}.institution-course-actions .launch-button{padding:8px 10px}.institution-course-name h3{font-size:19px}}
+@media(max-width:760px){.institution-masthead{min-height:59px;padding:6px 0;gap:8px}.institution-header-actions{gap:8px}.institution-header-actions .academy-header-cta{min-height:34px;font-size:12px;padding:8px 10px}.institution-telegram{display:none}.institution-nav{min-height:36px;justify-content:flex-start;gap:14px}.institution-nav a{font-size:12px;padding:9px 0 8px}.institution-page :where(section[id],article[id],div[id]){scroll-margin-top:116px}.institution-page{padding-top:8px}.institution-page .launch-section{margin-top:28px}.institution-notice{padding:9px 10px;font-size:11px;flex-wrap:wrap;gap:5px 8px}.institution-notice a{margin-left:0;font-size:11px}.institution-hero{grid-template-columns:1fr;min-height:0}.institution-hero-copy{padding:24px 19px}.institution-hero h1{font-size:clamp(34px,8.7vw,45px)}.institution-hero-label{font-size:10px;margin-bottom:10px!important}.institution-hero-copy>p:not(.institution-hero-label){font-size:13px}.institution-hero-lede{font-size:17px!important;margin-top:10px!important}.institution-hero-copy .launch-actions{margin-top:16px}.institution-hero-photo{height:195px;min-height:0}.institution-hero-brand{bottom:10px;left:10px;right:10px;padding:8px}.institution-hero-brand .bcp-identity img{width:38px;height:38px}.institution-hero-brand p,.institution-hero-brand .launch-text-link{font-size:11px}.institution-product{padding:14px}.institution-product .launch-product-photos{height:181px}.institution-product .launch-product-photos img{max-width:121px}.institution-product .launch-product-link{margin-top:9px}.institution-seal{padding:17px}.institution-seal img{width:175px}.institution-entry-points{grid-template-columns:1fr;margin-top:9px}.institution-entry-points a{padding:11px 13px;gap:2px 8px}.institution-entry-points a+a{border-left:none;border-top:1px solid #dce5eb}.institution-entry-points strong{font-size:15px}.institution-entry-points a>span{font-size:11px}.institution-batch-header{padding:12px}.institution-batch-header h3{font-size:19px}.institution-batch-header>span{font-size:10px}.institution-course-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 12px}.institution-course-name{grid-column:1/-1}.institution-course-name h3{font-size:21px}.institution-course-row ul{grid-column:1/-1;font-size:12px}.institution-course-actions{grid-column:2;align-items:flex-end}.institution-batch-date{grid-column:1}.institution-upsc{align-items:flex-start;flex-direction:column;padding:18px;gap:13px;margin-top:20px}.institution-upsc .launch-actions{margin:0}.institution-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.institution-resource-grid a{padding:11px 9px;gap:6px}.institution-resource-grid strong{font-size:13px}.institution-resource-grid small{font-size:11px}.institution-admission-head{padding:19px}.institution-admission-head p{font-size:13px}.institution-admission-grid{grid-template-columns:1fr;gap:12px}.institution-admission-card>header{padding:14px}.institution-admission-row{padding:13px}.institution-admission-foot{padding:13px}}
+@media(max-width:350px){.institution-resource-grid{grid-template-columns:1fr}.institution-hero h1{font-size:32px}.institution-header-actions .academy-header-cta{padding:7px 8px}}
