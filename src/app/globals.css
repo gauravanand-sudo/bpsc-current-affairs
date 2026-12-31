@@ -974,3 +974,8 @@ body:has(.quiz-panel[aria-label="Question paper"]) .academy-header .academy-nav,
 @media(prefers-reduced-motion:reduce){.launch-button,.launch-course-card{transition:none}}
 
 body:has(.launch-page) footer .site-visits{display:none}body:has(.launch-page) footer .made-with-love{display:none}body:has(.launch-page) footer .early-access{font-size:11px;color:#607588}
+
+/* Final launch hero refinement: make the programme list visible sooner. */
+@media(min-width:761px){.launch-home .launch-hero h1,.launch-bpsc .launch-hero h1,.launch-bcp-hero h1{font-size:clamp(40px,4.15vw,53px);letter-spacing:-.058em}.launch-hero{min-height:395px}.launch-hero-copy{padding:34px 37px}.launch-bpsc-hero .bcp-identity{margin-bottom:13px}.launch-product-photos{height:292px}.launch-product-photos img{max-width:193px}.launch-product-link{margin-top:12px}.launch-bcp-hero{padding:35px 40px}.launch-bcp-hero>img{width:min(100%,300px)}}
+@media(min-width:761px) and (max-width:940px){.launch-home .launch-hero h1,.launch-bpsc .launch-hero h1,.launch-bcp-hero h1{font-size:clamp(36px,4.8vw,44px)}.launch-hero-copy{padding:27px}.launch-product-photos{height:245px}.launch-product-photos img{max-width:161px}.launch-bcp-hero{padding:27px}}
+@media(max-width:760px){.launch-product-photos img{max-width:125px}.launch-product-link{margin-top:8px}.launch-home .launch-hero h1,.launch-bpsc .launch-hero h1,.launch-bcp-hero h1{font-size:clamp(32px,8.6vw,45px)}}
