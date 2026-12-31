@@ -1,0 +1,2 @@
+// Original user-supplied opening extract; distinct from the course prospectus.
+export const essayHackbook={title:"Essay 300 — The Hackbook",pdf:"/pdfs/bpsc/72nd-mains/essay-300-hackbook.pdf",cover:"/images/courses/essay-cover.webp",sample:"/images/courses/essay-map.webp",pages:18,course:"/bpsc/courses/72nd-mains/essay",library:"/bpsc/72nd-mains/essay",prospectus:"/prospectuses/72-essay.pdf"} as const;

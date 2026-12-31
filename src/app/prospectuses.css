@@ -41,3 +41,16 @@
 .os-assessment-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.os-assessment-grid article{border:1px solid #d6e2e8;background:white;border-radius:10px;padding:20px;display:grid;gap:6px}.os-assessment-grid strong{font-size:33px;color:#075985;line-height:1}.os-assessment-grid span{color:#47647b;font-weight:650;font-size:14px}
 @media(max-width:930px){.os-prospectus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-prospectus-feature{gap:20px;padding:20px}}
 @media(max-width:640px){.os-prospectus-grid,.os-prospectus-feature,.os-catalogue-hero,.os-quiz-questions{grid-template-columns:1fr}.os-catalogue-hero{padding:24px;gap:4px}.os-catalogue-hero-preview{padding:9px 25px 14px;max-width:350px}.os-prospectus-art{height:222px}.os-feature-art{min-height:0;padding:14px 22px}.os-feature-copy h2{font-size:25px}.os-assessment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-quiz-summary{align-items:flex-start}.os-prospectus-card .os-prospectus-info{padding:16px}}
+
+/* Original book advertising uses the existing global utility bar, not a popup. */
+.v3-utility a.os-essay-utility{font-weight:850;color:#a2243c;text-decoration:underline;text-underline-offset:2px}
+.os-essay-showcase .v3-proof-art{text-decoration:none;color:#d4e8f5}
+.os-essay-showcase .v3-proof-art:hover .v3-proof-cover img:first-child{transform:rotate(-5deg)}
+.os-essay-showcase .v3-proof-copy .os-essay-caption{font-size:11px;line-height:1.5;margin-top:13px;color:#526b7e}
+.os-essay-pdf-link{font-weight:800!important;color:#a2243c!important}
+.os-essay-prospectus-link{color:#355777;font-size:12px;text-decoration:underline;margin-top:11px;font-weight:650}
+.os-catalogue-essay-cta{margin-top:19px}
+.os-catalogue-essay-cta .v3-btn{border-color:#b4d9e8;color:#fff}
+.os-essay-library{padding-bottom:0}
+.os-essay-library .os-essay-showcase{margin-top:0;margin-bottom:8px}
+@media(max-width:400px){.v3-utility .v3-wrap>div{gap:9px}.v3-utility .os-header-contact{display:none}}
