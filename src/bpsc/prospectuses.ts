@@ -482,18 +482,18 @@ export const prospectuses:Prospectus[]=[
   "title": "BSSC 4th CGL",
   "subtitle": "Graduate Level · Prelims mastery",
   "launch": "Launch date to be announced",
-  "exam": "Adv. 04/25 · check official schedule",
+  "exam": "Advt 05/25 · check official schedule",
   "path": "/courses/bssc-cgl",
   "telegram": "https://t.me/ONESHOTGSIASPCS",
-  "hook": "Give science its correct weight. Practise speed, calculation and accuracy in the actual notified pattern.",
-  "scheme": "Advt 04/25: 150 questions in 2 hours; +4 correct, −1 wrong. GS 35, science 75, quantitative aptitude/reasoning 40. A separate mains advertisement will govern mains.",
+  "hook": "Build GS, science and mathematics, then sharpen comprehension and reasoning under timed exam conditions.",
+  "scheme": "Advt 05/25: 150 objective questions in 2 hours 15 minutes; +4 correct, −1 wrong. Sections: GS, general science and mathematics, and mental ability. Separate mains notice governs mains.",
   "modules": [
    [
-    "General studies (35)",
+    "General studies",
     "Bihar, India and neighbours, current events, history, polity, economy, geography."
    ],
    [
-    "Science (75)",
+    "General science",
     "Physics, chemistry and biology fundamentals; everyday science and applications."
    ],
    [
@@ -501,12 +501,12 @@ export const prospectuses:Prospectus[]=[
     "Numbers, fractions, percent, ratio, average, interest, profit and loss."
    ],
    [
-    "Reasoning",
-    "Series, analogy, classification, coding, spatial and non-verbal reasoning."
+    "Reasoning & comprehension",
+    "Comprehension, logic, series, analogy, classification, coding, spatial and non-verbal reasoning."
    ],
    [
     "Speed strategy",
-    "Timed mixed practice, intelligent skipping and error log under +4/−1 scoring."
+    "Timed mixed practice and error log under +4/−1 scoring; verify permitted materials in the latest notice."
    ],
    [
     "Mains readiness",
@@ -516,8 +516,8 @@ export const prospectuses:Prospectus[]=[
   "topic": "Water purification and everyday chemistry",
   "sources": [
    [
-    "BSSC 4th CGL Advt 04/25, pp. 3–4",
-    "https://bssc.bihar.gov.in/Advertisement/ADVT_0425.pdf"
+    "BSSC 4th CGL Advt 05/25, pp. 4–5",
+    "https://bssc.bihar.gov.in/Advertisement/0525_ADVT.pdf"
    ],
    [
     "PIB JJM update, 28 Dec 2026",
