@@ -1,0 +1,11 @@
+import type {Metadata} from "next";
+import Image from "next/image";
+import Link from "next/link";
+import StarterPlan from "@/bpsc/StarterPlan";
+import {BCPIdentity,LearningPromise,LaunchSamples,LaunchFAQ,FinalCTA} from "@/bpsc/LaunchComponents";
+import {courseTelegram} from "@/bpsc/courses";
+export const metadata:Metadata={title:"BCP — BPSC Connection Point by OneShot GS",description:"Meet BPSC Connection Point, a dedicated BPSC preparation identity by OneShot GS. Choose your attempt and try a free seven-day starter plan with local progress tracking.",alternates:{canonical:"/bcp"},openGraph:{images:[{url:"/images/brand/bcp.webp",width:1536,height:1536}]}};
+export default async function Page({searchParams}:{searchParams:Promise<{course?:string|string[]}>}){
+ const sp=await searchParams;const initialCourse=typeof sp.course==="string"?sp.course:undefined;
+ return <div className="academy-page launch-page launch-bcp-page"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">BCP</span></nav><section className="launch-bcp-hero"><div><p className="launch-kicker">BPSC CONNECTION POINT · BY ONESHOT GS</p><h1>Make preparation<br/>predictable.<br/><em>Not the paper.</em></h1><p>BCP is the dedicated BPSC preparation identity from OneShot GS. A clearer study path that connects the syllabus, previous questions, current affairs and Bihar-specific understanding.</p><div className="launch-actions"><a href="#starter-plan" className="launch-button launch-button-primary">Build my free 7-day plan →</a><Link href="/bpsc#course-catalogue" className="launch-button launch-button-white">Explore programmes</Link></div></div><Image src="/images/brand/bcp.webp" alt="BPSC Connection Point by OneShot GS" width={1536} height={1536} sizes="(max-width: 760px) 230px, 340px" preload/></section><div className="launch-community-strip"><BCPIdentity small/><div><strong>Join the community for your attempt</strong><p>Free batch announcements, resources and programme updates.</p></div><a href={courseTelegram.general} target="_blank" rel="noopener noreferrer">72nd / General ↗</a><a href={courseTelegram.bpsc73} target="_blank" rel="noopener noreferrer">73rd BPSC ↗</a></div><StarterPlan initialCourse={initialCourse}/><LearningPromise/><LaunchSamples/><LaunchFAQ/><FinalCTA/></div>
+}
