@@ -1,5 +1,4 @@
-import Link from "next/link";
 import type {Metadata} from "next";
-import ExamHub from "@/components/ExamHub";
-export const metadata:Metadata={alternates:{canonical:"/"}};
-export default function Home(){return <ExamHub selected="upsc"><section className="featured-test"><h1><span>UPSC 2027 PRELIMS</span>The Trap Series</h1><Link className="featured-cta" href="/traps">Start Practising <span aria-hidden>→</span></Link></section><section className="featured-test featured-notes"><h2><span>UPSC 2027 PRELIMS</span>Static + Current + 100 Tests Enriched Notes</h2><div className="notes-actions"><a className="featured-cta telegram-cta" href="https://t.me/+VYK8tsnky4piODNl" target="_blank" rel="noopener noreferrer">Visit Telegram <span aria-hidden="true">↗</span></a><span className="notes-release">Coming on 5th Jan</span></div></section></ExamHub>}
+import AcademyLanding from "@/components/AcademyLanding";
+export const metadata:Metadata={title:{absolute:"OneShot GS — BPSC & UPSC 2027 Courses and Practice"},alternates:{canonical:"/"},description:"Explore OneShot GS BPSC courses and UPSC 2027 practice. Integrated static, current affairs and PYQ-based notes, exam-specific practice and daily guided preparation."};
+export default function Home(){return <AcademyLanding/>}

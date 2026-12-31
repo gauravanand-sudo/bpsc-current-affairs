@@ -22,10 +22,10 @@ export const courses:readonly Course[]=[
  resource:{label:"Read the existing Essay Hackbook extract",href:"/bpsc/72nd-mains/essay"},
  },
  {
- track:"72nd-mains",slug:"gs-1",name:"GS I — Answer Writing",exam:"72nd BPSC Mains",launch:"2027-01-21",tag:"History • Current affairs • Statistics",
+ track:"72nd-mains",slug:"gs-1",name:"GS I — Integrated Mains Course",exam:"72nd BPSC Mains",launch:"2027-01-21",tag:"History • Current affairs • Statistics",
  promise:"Turn knowledge into marks-worthy answers.",
  summary:"One coherent revision source for GS I, connecting modern history and Indian culture, current events, Bihar context and statistical interpretation to exam-style answer writing.",
- highlights:["Static + current + PYQ notes","History timelines & visual recall","Data interpretation & timed answers"],
+ highlights:["Modern history & Bihar culture","Static + current + PYQ notes","Statistics & timed answer writing"],
  features:[
  {title:"Integrated GS I notes",description:"Static concepts, relevant current developments, Bihar context and PYQ demand in one compact, revisable note per topic."},
  {title:"History as a connected story",description:"Timelines, cause-effect maps, memory cues and comparisons for modern India, Bihar's freedom struggle and Indian culture."},
@@ -35,10 +35,10 @@ export const courses:readonly Course[]=[
  daily:[{title:"Learn",description:"Cover the scheduled topic using integrated notes."},{title:"Recall",description:"Rebuild timelines or mind maps without looking."},{title:"Apply",description:"Write a PYQ-style answer or interpret a graph."},{title:"Correct",description:"Review omissions and schedule a spaced re-test."}],
  },
  {
- track:"72nd-mains",slug:"gs-2",name:"GS II — Answer Writing",exam:"72nd BPSC Mains",launch:"2027-01-23",tag:"Polity • Economy • Geography • S&T",
+ track:"72nd-mains",slug:"gs-2",name:"GS II — Integrated Mains Course",exam:"72nd BPSC Mains",launch:"2027-01-23",tag:"Polity • Economy • Geography • S&T",
  promise:"Connect concepts, governance and real-world evidence.",
  summary:"A single exam-focused GS II workflow, combining core subjects with Bihar-specific policy, data and current affairs to make answers analytical and multidimensional.",
- highlights:["Static + current + Bihar data","Concept diagrams & policy links","PYQ frameworks & sectional tests"],
+ highlights:["Polity, economy, geography & S&T","Bihar Budget & Economic Survey","PYQ frameworks & sectional tests"],
  features:[
  {title:"One integrated set of notes",description:"Connect polity, economy, geography and applied science and technology with current developments and Bihar examples."},
  {title:"Visual reasoning",description:"Use process diagrams, comparisons, maps and memory cues to make complex topics easier to recall and explain."},
@@ -51,7 +51,7 @@ export const courses:readonly Course[]=[
  track:"73rd-prelims",slug:"daily-guided",name:"Daily Prelims Guided Course",exam:"73rd BPSC Prelims",launch:"2027-02-01",tag:"Daily study plan",
  promise:"Wake up knowing exactly what to study.",
  summary:"Move from a scattered pile of sources to a daily preparation system: one study target, one concise revision note, concept practice and planned re-tests.",
- highlights:["Daily static + current + PYQ tasks","One concise note per topic","Timed MCQs, revision & mistake tests"],
+ highlights:["GS + Bihar special + current affairs","Daily PYQ-linked notes & tasks","Timed MCQs, revision & mistake tests"],
  features:[
  {title:"Every day has a plan",description:"Daily topic targets, a current-affairs connection, PYQ practice and a clear end-of-day checklist."},
  {title:"One source you can revise",description:"Integrated static, current and PYQ-enriched notes with mind maps, memory tricks, Bihar facts and common conceptual traps."},
