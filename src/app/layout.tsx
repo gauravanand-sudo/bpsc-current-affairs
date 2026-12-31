@@ -3,6 +3,7 @@ import Link from "next/link";
 import AcademyHeader from "@/components/AcademyHeader";
 import "./globals.css";
 import "./academy-v3.css";
+import "./prospectuses.css";
 import AcademyFooter from "@/components/AcademyFooter";
 import RetireWorker from "@/traps/RetireWorker";
 import VisitorStats from "@/components/VisitorStats";
